@@ -134,11 +134,20 @@
       <a href="https://github.com/hotwired-laravel/turbo-laravel" class="inline-flex items-center rounded-full border-2 border-ink font-semibold text-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus min-h-12 px-6 py-3 text-base">View the source</a>
     </div>
 
-    <div data-controller="clipboard" class="group mt-2 flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
-      <span class="text-wire" aria-hidden="true">$</span>
-      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap"><span data-lang="php">composer require hotwired-laravel/turbo-laravel</span><span data-lang="rust">cargo add turbo-laravel</span></span>
-      <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword"><svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button>
-    </div>
+    <div class="mt-2 flex max-w-full flex-wrap justify-center gap-3">
+              <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+          <span class="shrink-0 text-xs font-medium text-code-muted">PHP</span>
+          <span class="text-wire" aria-hidden="true">$</span>
+          <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">composer require hotwired-laravel/turbo-laravel</span>
+          <button type="button" data-action="clipboard#copy" aria-label="Copy the PHP install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword"><svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button>
+        </div>
+              <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+          <span class="shrink-0 text-xs font-medium text-code-muted">Rust</span>
+          <span class="text-wire" aria-hidden="true">$</span>
+          <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">cargo add turbo-laravel</span>
+          <button type="button" data-action="clipboard#copy" aria-label="Copy the Rust install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword"><svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button>
+        </div>
+          </div>
   </section>
 
   
