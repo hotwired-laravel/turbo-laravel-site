@@ -34,8 +34,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-cqHj4bsv.css">
-        <script defer type="module" src="/assets/build/assets/main-B2QLDe1R.js"></script>
+                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+        <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
         <header class="relative border-b border-line bg-paper" data-controller="menu" data-action="keydown.esc@window->menu#dismiss click@window->menu#closeOnOutsideClick search:reveal@window->menu#open">
@@ -56,17 +56,35 @@
         </a>
 
         <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
-          <ul class="flex flex-col gap-1 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
-            <li>
-              <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
-                Version 2.2.0
-                <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
-              </a>
-            </li>
-            <li>
-              <a href="/1.x/docs/installation"  class="flex rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">Version 1.12.2</a>
-            </li>
-          </ul>
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+                          <li>
+                <p id="versions-php" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">PHP</p>
+                <ul aria-labelledby="versions-php" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 2.2.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                      <li>
+                      <a href="/1.x/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 1.12.2
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                          <li>
+                <p id="versions-rust" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">Rust</p>
+                <ul aria-labelledby="versions-rust" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/rust/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 0.1.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                      </ul>
         </div>
       </div>
 

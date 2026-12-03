@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://turbo-laravel.com/rust/docs/broadcasting">
+<meta name="description" content="Broadcasting Turbo Streams">
+<title>Broadcasting | Turbo Laravel</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://turbo-laravel.com/assets/manifest/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://turbo-laravel.com/assets/manifest/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://turbo-laravel.com/assets/manifest/favicon-16x16.png">
+<link rel="manifest" href="https://turbo-laravel.com/assets/site.webmanifest">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Broadcasting | Turbo Laravel" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://turbo-laravel.com/rust/docs/broadcasting" />
+
+<meta property="og:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire." />
+<meta property="og:description" content="Broadcasting Turbo Streams" />
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Turbo Laravel" />
+
+<!-- Twitter Card meta -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Broadcasting | Turbo Laravel">
+<meta name="twitter:description" content="Broadcasting Turbo Streams">
+<meta name="twitter:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa">
+<meta name="twitter:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+        <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
+    </head>
+    <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
+        <header class="relative border-b border-line bg-paper" data-controller="menu" data-action="keydown.esc@window->menu#dismiss click@window->menu#closeOnOutsideClick search:reveal@window->menu#open">
+  <nav aria-label="Main" class="mx-auto flex max-w-[1248px] items-center justify-between gap-x-8 px-6 py-[18px]">
+    <a href="/" class="font-display text-2xl font-bold tracking-[-0.02em] text-ink"><span class="text-wire-strong">Turbo</span> Laravel</a>
+
+    <button type="button" class="group -mr-2 inline-flex size-11 items-center justify-center rounded-[10px] text-ink hover:bg-paper-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus lg:hidden" aria-expanded="false" aria-controls="site-menu" data-menu-target="button" data-action="menu#toggle">
+      <span class="sr-only">Menu</span>
+      <svg class="group-aria-expanded:hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="hidden group-aria-expanded:block" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+
+    <div id="site-menu" data-menu-target="panel" class="absolute inset-x-0 top-full z-30 hidden flex-col border-b border-line bg-paper px-6 pt-2 pb-6 text-base font-semibold shadow-lift data-open:flex lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-7 lg:gap-y-3 lg:border-0 lg:bg-transparent lg:p-0 lg:text-[15px] lg:shadow-none">
+      <div class="group relative border-b border-line lg:border-0">
+        <a href="/docs/installation"  aria-current="page"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus flex min-h-12 items-center gap-1.5 lg:inline-flex lg:min-h-0">
+          Documentation
+          <svg class="hidden transition group-hover:rotate-180 group-focus-within:rotate-180 lg:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </a>
+
+        <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+                          <li>
+                <p id="versions-php" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">PHP</p>
+                <ul aria-labelledby="versions-php" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 2.2.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                      <li>
+                      <a href="/1.x/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 1.12.2
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                          <li>
+                <p id="versions-rust" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">Rust</p>
+                <ul aria-labelledby="versions-rust" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/rust/docs/installation"  aria-current="true"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 0.1.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                      </ul>
+        </div>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="/bootcamp/introduction"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">Bootcamp</a>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="https://github.com/hotwired-laravel/turbo-laravel-rust" class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus inline-flex items-center gap-1.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 3.3 5.6 3.6 5.6 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+          Source code
+        </a>
+      </div>
+
+      <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">rust v0.x</span>
+
+      <form action="/search" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
+        <label class="flex min-h-11 min-w-[216px] cursor-text items-center gap-2 rounded-[10px] border-[1.5px] border-line-control bg-paper-raised px-3 py-[9px] text-ink-subtle focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus">
+          <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.4-4.4"></path></svg>
+          <span class="sr-only">Search the docs</span>
+          <input data-search-target="web" type="search" name="q" placeholder="Search the docs" class="search-input w-0 min-w-0 flex-1 bg-transparent text-base leading-5 font-normal text-ink placeholder:text-ink-subtle focus:outline-none lg:text-[15px]">
+          <kbd class="hidden rounded-md border border-line bg-paper-sunken px-1.5 py-px font-code text-xs font-medium text-ink-subtle lg:inline">/</kbd>
+        </label>
+      </form>
+    </div>
+  </nav>
+</header>
+
+        <div class="mx-auto flex max-w-[1248px] flex-wrap items-start gap-x-12 gap-y-8 px-6 pt-12 pb-24">
+  
+  <details class="doc-side-mobile w-full rounded-[10px] border border-line bg-paper-raised lg:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+      <span class="min-w-0 truncate"><span class="text-ink-subtle">Essentials /</span> Broadcasting</span>
+      <svg class="shrink-0 transition [[open]>summary>&]:rotate-180" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <nav aria-label="Documentation" class="doc-side border-t border-line px-2 pt-4 pb-3">
+      <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting"  aria-current="page" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <nav aria-label="Documentation" class="doc-side sticky top-6 hidden max-h-[calc(100vh-3rem)] max-w-[232px] min-w-0 flex-[1_1_220px] overflow-y-auto lg:block">
+    <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting"  aria-current="page" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+  </nav>
+
+  
+  <main class="max-w-[720px] min-w-0 flex-[999_1_560px]">
+    <article class="doc-article" data-kind="rust">
+              <p class="mb-3 text-sm leading-5 text-ink-subtle">
+          <a href="/rust/docs/installation" class="text-ink-subtle hover:text-ink">Docs</a>
+          <span aria-hidden="true">/</span>
+          Essentials
+        </p>
+      
+              <h1 id="top" class="doc-title">Broadcasting Turbo Streams</h1>
+      
+      
+      <div class="doc-body">
+        
+
+<p>So far, we've seen how to return Turbo Streams from handlers after a form submission over HTTP. In addition to that, we may also broadcast them over WebSockets, so every page that's looking at a post sees its new comments as they come in.</p>
+
+<p>It's important to mention that this is an optional feature of Turbo and Turbo Laravel. <strong>You don't have to use Turbo Streams Broadcasting in order to use Turbo</strong> if you don't need it.</p>
+
+<p>Broadcasts are usually triggered after a form submission. You may still return Turbo Streams over HTTP to the user that triggered the form submission, and only send the broadcast to <em>other</em> users. This way, the user making the change gets instant feedback instead of having to wait for the broadcast over WebSockets, which may involve queue workers.</p>
+
+<h2 id="configuration">Configuration</h2>
+
+<p>Broadcasting Turbo Streams relies on <a href="https://laravel.com/rust/docs/broadcasting">Laravel Rust's broadcasting</a>, so configure a connection, such as Reverb, and Laravel Echo in the frontend. The <code>turbo:install</code> command sets up Echo for Reverb, as described in the <a href="/rust/docs/installation">Installation</a> guide.</p>
+
+<p>Streams are broadcast under the <code>turbo.stream</code> event name, which the <code>turbo-echo-stream-source</code> element listens for. Like Laravel Rust's one-off broadcasts, it's a dotted name rather than an event struct.</p>
+
+<h2 id="listening-to-broadcasts">Listening to Broadcasts</h2>
+
+<p>A page subscribes to a channel with the <code>turbo_stream_from</code> <a href="/rust/docs/helpers#subscribing-to-broadcasts">template function</a>:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">jinja</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-jinja"><span class="hl-injection">{{ <span class="hl-property">turbo_stream_from</span>(post) }}</span></code></pre>
+</div>
+
+<p>It renders a <code>turbo-echo-stream-source</code> element that subscribes to the post's private channel, <code>private-posts.42</code>, through Echo, and hands the streams it receives to Turbo. Pass <code>type="public"</code> or <code>type="presence"</code> for the other kinds of channels, or a string for a channel that isn't a model's:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">jinja</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-jinja"><span class="hl-injection">{{ <span class="hl-property">turbo_stream_from</span>(post, <span class="hl-property">type</span>=&quot;<span class="hl-value">public</span>&quot;) }}</span>
+<span class="hl-injection">{{ <span class="hl-property">turbo_stream_from</span>(&quot;<span class="hl-value">dashboard</span>&quot;) }}</span></code></pre>
+</div>
+
+<p>A model's channel is <code>{table}.{route key}</code>, so authorize it in <code>src/routes/channels.rs</code> with model binding:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>broadcast<span class="hl-operator">::</span><span class="hl-type">Channels</span><span class="hl-operator">;</span>
+<span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>prelude<span class="hl-operator">::</span><span class="hl-operator">*</span><span class="hl-operator">;</span>
+
+<span class="hl-keyword">pub</span> <span class="hl-keyword">fn</span> <span class="hl-property">routes</span><span class="hl-operator">(</span>channel<span class="hl-operator">:</span> <span class="hl-operator">&amp;</span><span class="hl-keyword">mut</span> <span class="hl-type">Channels</span><span class="hl-operator">)</span> <span class="hl-operator">{</span>
+    channel<span class="hl-operator">.</span><span class="hl-property">private</span><span class="hl-operator">(</span><span class="hl-value">&quot;posts.{post}&quot;</span><span class="hl-operator">,</span> post<span class="hl-operator">)</span><span class="hl-operator">;</span>
+<span class="hl-operator">}</span>
+
+<span class="hl-keyword">async</span> <span class="hl-keyword">fn</span> <span class="hl-property">post</span><span class="hl-operator">(</span>post<span class="hl-operator">:</span> <span class="hl-type">Post</span><span class="hl-operator">)</span> <span class="hl-operator">-&gt;</span> <span class="hl-type">bool</span> <span class="hl-operator">{</span>
+    post<span class="hl-operator">.</span>published
+<span class="hl-operator">}</span></code></pre>
+</div>
+
+<p>Read the <a href="https://laravel.com/rust/docs/broadcasting#authorizing-channels">authorizing channels</a> guide to check the user too.</p>
+
+<h2 id="broadcasting-streams">Broadcasting Streams</h2>
+
+<p>Every stream has a <code>broadcast_to</code> method that returns a pending broadcast. Awaiting it sends the stream to the pages subscribed to the channels:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>view<span class="hl-operator">::</span><span class="hl-operator">{</span>data<span class="hl-operator">,</span> view<span class="hl-operator">}</span><span class="hl-operator">;</span>
+<span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span><span class="hl-operator">{</span>channel<span class="hl-operator">,</span> stream<span class="hl-operator">}</span><span class="hl-operator">;</span>
+
+stream<span class="hl-operator">::</span><span class="hl-property">append</span><span class="hl-operator">(</span><span class="hl-value">&quot;comments&quot;</span><span class="hl-operator">,</span> <span class="hl-property">view</span><span class="hl-operator">(</span><span class="hl-value">&quot;comments.partials.comment&quot;</span><span class="hl-operator">,</span> <span class="hl-property">data!</span> <span class="hl-operator">{</span> comment <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>post<span class="hl-operator">)</span> <span class="hl-comment">// private-posts.42</span>
+    <span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+
+stream<span class="hl-operator">::</span><span class="hl-property">remove</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>comment<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span>channel<span class="hl-operator">::</span><span class="hl-property">public</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>post<span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span> <span class="hl-comment">// posts.42</span>
+stream<span class="hl-operator">::</span><span class="hl-property">refresh</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span>channel<span class="hl-operator">::</span><span class="hl-property">presence</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>post<span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>      <span class="hl-comment">// presence-posts.42</span>
+stream<span class="hl-operator">::</span><span class="hl-property">update</span><span class="hl-operator">(</span><span class="hl-value">&quot;stats&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;42&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span><span class="hl-value">&quot;dashboard&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>       <span class="hl-comment">// private-dashboard</span></code></pre>
+</div>
+
+<p>A channel is a model, whose channel is <code>{table}.{route key}</code>, or a name. Both are private unless <code>channel::public</code> or <code>channel::presence</code> wraps them. Pass an array or a <code>Vec</code> to broadcast on several channels.</p>
+
+<p>Broadcasts are queued and wait for the database transaction to commit, so pages never hear about a change that rolled back. The stream renders when it's awaited.</p>
+
+<h3 id="configuring-a-pending-broadcast">Configuring a Pending Broadcast</h3>
+
+<p>A pending broadcast may be configured by chaining before it's awaited:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span><span class="hl-operator">{</span>channel<span class="hl-operator">,</span> stream<span class="hl-operator">}</span><span class="hl-operator">;</span>
+
+stream<span class="hl-operator">::</span><span class="hl-property">append</span><span class="hl-operator">(</span><span class="hl-value">&quot;messages&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;Hi&quot;</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span><span class="hl-value">&quot;room.1&quot;</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-property">to</span><span class="hl-operator">(</span>channel<span class="hl-operator">::</span><span class="hl-property">presence</span><span class="hl-operator">(</span><span class="hl-value">&quot;room.1&quot;</span><span class="hl-operator">)</span><span class="hl-operator">)</span> <span class="hl-comment">// other channels instead</span>
+    <span class="hl-operator">.</span><span class="hl-property">action</span><span class="hl-operator">(</span><span class="hl-value">&quot;prepend&quot;</span><span class="hl-operator">)</span>               <span class="hl-comment">// another action</span>
+    <span class="hl-operator">.</span><span class="hl-property">target</span><span class="hl-operator">(</span><span class="hl-value">&quot;messages&quot;</span><span class="hl-operator">)</span>              <span class="hl-comment">// another target, or `.targets(&quot;.messages&quot;)`</span>
+    <span class="hl-operator">.</span><span class="hl-property">attr</span><span class="hl-operator">(</span><span class="hl-value">&quot;data-kind&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;chat&quot;</span><span class="hl-operator">)</span>       <span class="hl-comment">// an attribute on the &lt;turbo-stream&gt;</span>
+    <span class="hl-operator">.</span><span class="hl-property">to_others</span><span class="hl-operator">(</span><span class="hl-operator">)</span>                     <span class="hl-comment">// not to the browser that sent the request</span>
+    <span class="hl-operator">.</span><span class="hl-property">cancel_if</span><span class="hl-operator">(</span>is_draft<span class="hl-operator">)</span>             <span class="hl-comment">// don't send it at all</span>
+    <span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span></code></pre>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>to(channels)</code></td>
+  <td>Broadcasts on these channels instead.</td>
+</tr>
+<tr>
+  <td><code>action(name)</code></td>
+  <td>Changes the stream's action.</td>
+</tr>
+<tr>
+  <td><code>target(target)</code>, <code>targets(selector)</code></td>
+  <td>Changes the element or elements the stream changes.</td>
+</tr>
+<tr>
+  <td><code>content(content)</code></td>
+  <td>Changes what the stream puts on the page.</td>
+</tr>
+<tr>
+  <td><code>attr(name, value)</code></td>
+  <td>Adds an attribute to the <code>&lt;turbo-stream&gt;</code> element.</td>
+</tr>
+<tr>
+  <td><code>morph()</code>, <code>preserve_scroll()</code></td>
+  <td>Morphs instead of replacing, and keeps the scroll position on a refresh.</td>
+</tr>
+<tr>
+  <td><code>to_others()</code></td>
+  <td>Leaves out the browser that sent the current request, by its <code>X-Socket-Id</code>.</td>
+</tr>
+<tr>
+  <td><code>now()</code></td>
+  <td>Publishes right away, instead of through a queued job after the transaction commits.</td>
+</tr>
+<tr>
+  <td><code>cancel()</code>, <code>cancel_if(condition)</code></td>
+  <td>Doesn't send the broadcast.</td>
+</tr>
+<tr>
+  <td><code>request_id(id)</code></td>
+  <td>Sets a <code>refresh</code> stream's <code>request-id</code>.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="broadcasting-turbo-streams-to-other-users-only">Broadcasting Turbo Streams to Other Users Only</h2>
+
+<p>As mentioned earlier, the user who made the change usually gets their update over HTTP, and the broadcast goes to everyone else. <code>to_others</code> leaves out the browser that sent the request:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>model<span class="hl-operator">::</span>create<span class="hl-operator">;</span>
+<span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>prelude<span class="hl-operator">::</span><span class="hl-operator">*</span><span class="hl-operator">;</span>
+<span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>validation<span class="hl-operator">::</span><span class="hl-type">ValidRequest</span><span class="hl-operator">;</span>
+<span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span><span class="hl-operator">{</span><span class="hl-type">RequestExt</span><span class="hl-operator">,</span> stream<span class="hl-operator">}</span><span class="hl-operator">;</span>
+
+<span class="hl-keyword">pub</span> <span class="hl-keyword">async</span> <span class="hl-keyword">fn</span> <span class="hl-property">store</span><span class="hl-operator">(</span>post<span class="hl-operator">:</span> <span class="hl-type">Post</span><span class="hl-operator">,</span> input<span class="hl-operator">:</span> <span class="hl-type">ValidRequest</span><span class="hl-operator">&lt;</span><span class="hl-type">StoreComment</span><span class="hl-operator">&gt;</span><span class="hl-operator">)</span> <span class="hl-operator">-&gt;</span> laravel<span class="hl-operator">::</span><span class="hl-type">Result</span><span class="hl-operator">&lt;</span><span class="hl-type">Response</span><span class="hl-operator">&gt;</span> <span class="hl-operator">{</span>
+    <span class="hl-keyword">let</span> <span class="hl-operator">(</span>form<span class="hl-operator">,</span> request<span class="hl-operator">)</span> <span class="hl-operator">=</span> input<span class="hl-operator">.</span><span class="hl-property">into_parts</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+    <span class="hl-keyword">let</span> comment <span class="hl-operator">=</span> <span class="hl-property">create!</span><span class="hl-operator">(</span><span class="hl-type">Comment</span> <span class="hl-operator">{</span> post_id<span class="hl-operator">:</span> post<span class="hl-operator">.</span>id<span class="hl-operator">,</span> body<span class="hl-operator">:</span> form<span class="hl-operator">.</span>body <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+    <span class="hl-keyword">let</span> stream <span class="hl-operator">=</span> stream<span class="hl-operator">::</span><span class="hl-property">append</span><span class="hl-operator">(</span><span class="hl-value">&quot;comments&quot;</span><span class="hl-operator">,</span> <span class="hl-property">view</span><span class="hl-operator">(</span><span class="hl-value">&quot;comments.partials.comment&quot;</span><span class="hl-operator">,</span> <span class="hl-property">data!</span> <span class="hl-operator">{</span> comment <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+
+    stream<span class="hl-operator">.</span><span class="hl-property">clone</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>post<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">to_others</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+
+    <span class="hl-keyword">if</span> request<span class="hl-operator">.</span><span class="hl-property">wants_turbo_stream</span><span class="hl-operator">(</span><span class="hl-operator">)</span> <span class="hl-operator">{</span>
+        <span class="hl-keyword">return</span> <span class="hl-type">Ok</span><span class="hl-operator">(</span>stream<span class="hl-operator">.</span><span class="hl-property">into_response</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+    <span class="hl-operator">}</span>
+
+    <span class="hl-type">Ok</span><span class="hl-operator">(</span><span class="hl-property">redirect!</span><span class="hl-operator">(</span>posts<span class="hl-operator">::</span>show<span class="hl-operator">,</span> post<span class="hl-operator">.</span>id<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">into_response</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">)</span>
+<span class="hl-operator">}</span></code></pre>
+</div>
+
+<p>Echo adds the browser's socket ID to Turbo's requests in the <code>X-Socket-Id</code> header, as long as Turbo loads first, which is why the entry file imports <code>@hotwired/turbo</code> before <code>./echo</code>. Broadcasts sent outside a request, such as from a queued job, go to everyone.</p>
+
+<h2 id="broadcasting-page-refreshes">Broadcasting Page Refreshes</h2>
+
+<p>Instead of describing each change with a stream, a broadcast may tell pages to refresh themselves. With <a href="/rust/docs/helpers#page-configuration">morphing</a> on, the refresh feels like a live update:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span>stream<span class="hl-operator">;</span>
+
+stream<span class="hl-operator">::</span><span class="hl-property">refresh</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">broadcast_to</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>post<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span></code></pre>
+</div>
+
+<p>A <code>refresh</code> broadcast carries the current request's <code>X-Turbo-Request-Id</code> as its <code>request-id</code>, so the page that made the change, which already shows it, doesn't refresh again. Turbo also debounces refreshes that arrive close together. <code>request_id(None::&lt;String&gt;)</code> refreshes every page, including the one that made the change.</p>
+
+<h2 id="broadcasting-model-changes">Broadcasting Model Changes</h2>
+
+<p>Most broadcasts follow a model's changes: a new comment appears, an edited one updates, a deleted one goes away. <code>#[turbo::broadcasts]</code> sends those streams when the model is created, updated or deleted, with laravel's <a href="https://laravel.com/rust/docs/models#events">model events</a>. Write it above <code>#[model]</code>:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>model<span class="hl-operator">::</span>model<span class="hl-operator">;</span>
+
+<span class="hl-attribute">#<span class="hl-operator">[</span>turbo<span class="hl-operator">::</span><span class="hl-property">broadcasts</span></span><span class="hl-operator">(</span>to <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-operator">)</span><span class="hl-operator">]</span>
+<span class="hl-attribute">#<span class="hl-operator">[</span>model</span><span class="hl-operator">]</span>
+<span class="hl-keyword">pub</span> <span class="hl-keyword">struct</span> <span class="hl-type">Comment</span> <span class="hl-operator">{</span>
+    <span class="hl-keyword">pub</span> id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> post_id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> body<span class="hl-operator">:</span> <span class="hl-type">String</span><span class="hl-operator">,</span>
+<span class="hl-operator">}</span></code></pre>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>Event</th>
+  <th>Stream</th>
+  <th>Listener</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Created</td>
+  <td><code>append</code> the <code>comments.partials.comment</code> partial into <code>#comments</code></td>
+  <td>queued</td>
+</tr>
+<tr>
+  <td>Updated</td>
+  <td><code>replace</code> <code>#comment_7</code> with the partial</td>
+  <td>queued</td>
+</tr>
+<tr>
+  <td>Deleted</td>
+  <td><code>remove</code> <code>#comment_7</code></td>
+  <td>after the commit</td>
+</tr>
+</tbody>
+</table>
+
+<p><code>to = Post</code> broadcasts on the post's channel, <code>posts.{post_id}</code>, so the post's page hears about its comments with <code>turbo_stream_from(post)</code>. Without <code>to</code>, a model broadcasts on its own channel. The partial gets the model as <code>comment</code>, its morph name, and since queued listeners reload the model, the broadcast shows the latest row.</p>
+
+<p>The attribute also <a href="/rust/docs/helpers#dom-ids">identifies the model</a> for templates, so it's the only attribute a broadcasting model needs.</p>
+
+<h3 id="options">Options</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Option</th>
+  <th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>to = Parent</code></td>
+  <td>Broadcasts on the parent's channel, from the <code>{parent}_id</code> column.</td>
+</tr>
+<tr>
+  <td><code>foreign_key = "author_id"</code></td>
+  <td>Names the column <code>to</code> reads, when it isn't <code>{parent}_id</code>.</td>
+</tr>
+<tr>
+  <td><code>partial = "comments.partials.card"</code></td>
+  <td>Renders another partial.</td>
+</tr>
+<tr>
+  <td><code>target = "post_comments"</code></td>
+  <td>The element new models go in, instead of the table's name.</td>
+</tr>
+<tr>
+  <td><code>action = prepend</code></td>
+  <td>Puts new models at the start of the target.</td>
+</tr>
+<tr>
+  <td><code>refresh</code></td>
+  <td>Sends a <code>refresh</code> stream on every change instead.</td>
+</tr>
+<tr>
+  <td><code>public</code>, <code>presence</code></td>
+  <td>The channel's kind, instead of private.</td>
+</tr>
+<tr>
+  <td><code>manual</code></td>
+  <td>Doesn't broadcast on model events. See <a href="#broadcasting-by-hand">Broadcasting by hand</a>.</td>
+</tr>
+</tbody>
+</table>
+
+<p>For example, a board that shows its newest notes first, to anyone:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>model<span class="hl-operator">::</span>model<span class="hl-operator">;</span>
+
+<span class="hl-attribute">#<span class="hl-operator">[</span>turbo<span class="hl-operator">::</span><span class="hl-property">broadcasts</span></span><span class="hl-operator">(</span>to <span class="hl-operator">=</span> <span class="hl-type">Board</span><span class="hl-operator">,</span> partial <span class="hl-operator">=</span> <span class="hl-value">&quot;notes.partials.card&quot;</span><span class="hl-operator">,</span> action <span class="hl-operator">=</span> prepend<span class="hl-operator">,</span> public<span class="hl-operator">)</span><span class="hl-operator">]</span>
+<span class="hl-attribute">#<span class="hl-operator">[</span>model</span><span class="hl-operator">]</span>
+<span class="hl-keyword">pub</span> <span class="hl-keyword">struct</span> <span class="hl-type">Note</span> <span class="hl-operator">{</span>
+    <span class="hl-keyword">pub</span> id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> board_id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> body<span class="hl-operator">:</span> <span class="hl-type">String</span><span class="hl-operator">,</span>
+<span class="hl-operator">}</span></code></pre>
+</div>
+
+<p>To skip broadcasting a single change, use laravel's quiet writes: <code>.quietly()</code> on a <code>create!</code> or <code>update!</code>, <code>delete_quietly()</code>, or <code>model::without_events</code>.</p>
+
+<h3 id="broadcasting-by-hand">Broadcasting by Hand</h3>
+
+<p>Models with <code>#[turbo::broadcasts]</code> may also broadcast their own streams, with the attribute's options, through the <code>Broadcasting</code> trait. Each method returns the same pending broadcast as <code>broadcast_to</code>, so it chains the same way:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span><span class="hl-type">Broadcasting</span><span class="hl-operator">;</span>
+
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_append</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">to_others</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_prepend</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_before</span><span class="hl-operator">(</span><span class="hl-value">&quot;comment_3&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_after</span><span class="hl-operator">(</span><span class="hl-value">&quot;comment_3&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_replace</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">morph</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_update</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_remove</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_refresh</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_action</span><span class="hl-operator">(</span><span class="hl-value">&quot;highlight&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">attr</span><span class="hl-operator">(</span><span class="hl-value">&quot;color&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;yellow&quot;</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_append</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">to</span><span class="hl-operator">(</span><span class="hl-operator">&amp;</span>other_post<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">cancel_if</span><span class="hl-operator">(</span>comment<span class="hl-operator">.</span>draft<span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span></code></pre>
+</div>
+
+<p><code>broadcast_action</code> sends a custom action. Like <code>broadcast_append</code> and <code>broadcast_prepend</code>, it targets the table's element for <code>append</code> and <code>prepend</code>, and the model's DOM ID otherwise.</p>
+
+<p>Add <code>manual</code> to broadcast only by hand. The automatic broadcasts stop, and the other options still apply to the methods:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span>model<span class="hl-operator">::</span>model<span class="hl-operator">;</span>
+
+<span class="hl-attribute">#<span class="hl-operator">[</span>turbo<span class="hl-operator">::</span><span class="hl-property">broadcasts</span></span><span class="hl-operator">(</span>to <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-operator">,</span> manual<span class="hl-operator">)</span><span class="hl-operator">]</span>
+<span class="hl-attribute">#<span class="hl-operator">[</span>model</span><span class="hl-operator">]</span>
+<span class="hl-keyword">pub</span> <span class="hl-keyword">struct</span> <span class="hl-type">Comment</span> <span class="hl-operator">{</span>
+    <span class="hl-keyword">pub</span> id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> post_id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> body<span class="hl-operator">:</span> <span class="hl-type">String</span><span class="hl-operator">,</span>
+<span class="hl-operator">}</span></code></pre>
+</div>
+
+      </div>
+    </article>
+
+          <nav aria-label="Pagination" class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 border-t border-line pt-8">
+                  <a href="/rust/docs/turbo-streams" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Previous
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">Turbo Streams</span>
+          </a>
+                  <a href="/rust/docs/validation-response-redirects" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus items-end text-right">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">Validation Response</span>
+          </a>
+              </nav>
+      </main>
+
+  
+      <aside aria-label="On this page" class="sticky top-6 hidden flex-[0_0_200px] flex-col gap-2.5 text-sm leading-5 min-[1100px]:flex">
+      <p class="mb-0.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">On this page</p>
+      <a href="#top" class="font-semibold text-ink hover:underline hover:underline-offset-3">Broadcasting Turbo Streams</a>
+              <a href="#configuration" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Configuration</a>
+              <a href="#listening-to-broadcasts" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Listening to Broadcasts</a>
+              <a href="#broadcasting-streams" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Broadcasting Streams</a>
+              <a href="#broadcasting-turbo-streams-to-other-users-only" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Broadcasting Turbo Streams to Other Users Only</a>
+              <a href="#broadcasting-page-refreshes" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Broadcasting Page Refreshes</a>
+              <a href="#broadcasting-model-changes" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Broadcasting Model Changes</a>
+            <a href="https://github.com/hotwired-laravel/turbo-laravel-rust/edit/0.x/docs/broadcasting.md" class="mt-3.5 inline-flex items-center gap-1.5 border-t border-line pt-3.5 text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Edit this page on GitHub</a>
+    </aside>
+  </div>
+
+        <footer class="border-t border-[#243046] bg-ink text-night-muted">
+  <div class="mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-x-12 gap-y-6 px-6 py-12 text-[15px] leading-6">
+    <div class="flex max-w-[560px] flex-col gap-1.5">
+      <span class="font-display text-xl font-bold tracking-[-0.02em] text-night-ink"><span class="text-syntax-keyword">Turbo</span> Laravel</span>
+      <span>Maintained by <a href="https://tonysm.com" class="underline hover:text-night-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Tony Messias</a>. A <em>community project</em>, not affiliated with Laravel or 37signals.</span>
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+              <a href="/docs/installation" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Documentation</a>
+              <a href="/bootcamp/introduction" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Bootcamp</a>
+              <a href="https://github.com/hotwired-laravel/turbo-laravel" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">GitHub</a>
+              <a href="https://hotwired.dev/" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Hotwire</a>
+          </nav>
+  </div>
+</footer>
+    </body>
+</html>

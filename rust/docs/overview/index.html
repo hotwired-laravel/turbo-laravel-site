@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://turbo-laravel.com/rust/docs/overview">
+<meta name="description" content="A quick overview of Hotwire">
+<title>Overview | Turbo Laravel</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://turbo-laravel.com/assets/manifest/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://turbo-laravel.com/assets/manifest/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://turbo-laravel.com/assets/manifest/favicon-16x16.png">
+<link rel="manifest" href="https://turbo-laravel.com/assets/site.webmanifest">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Overview | Turbo Laravel" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://turbo-laravel.com/rust/docs/overview" />
+
+<meta property="og:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire." />
+<meta property="og:description" content="A quick overview of Hotwire" />
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Turbo Laravel" />
+
+<!-- Twitter Card meta -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overview | Turbo Laravel">
+<meta name="twitter:description" content="A quick overview of Hotwire">
+<meta name="twitter:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa">
+<meta name="twitter:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+        <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
+    </head>
+    <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
+        <header class="relative border-b border-line bg-paper" data-controller="menu" data-action="keydown.esc@window->menu#dismiss click@window->menu#closeOnOutsideClick search:reveal@window->menu#open">
+  <nav aria-label="Main" class="mx-auto flex max-w-[1248px] items-center justify-between gap-x-8 px-6 py-[18px]">
+    <a href="/" class="font-display text-2xl font-bold tracking-[-0.02em] text-ink"><span class="text-wire-strong">Turbo</span> Laravel</a>
+
+    <button type="button" class="group -mr-2 inline-flex size-11 items-center justify-center rounded-[10px] text-ink hover:bg-paper-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus lg:hidden" aria-expanded="false" aria-controls="site-menu" data-menu-target="button" data-action="menu#toggle">
+      <span class="sr-only">Menu</span>
+      <svg class="group-aria-expanded:hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="hidden group-aria-expanded:block" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+
+    <div id="site-menu" data-menu-target="panel" class="absolute inset-x-0 top-full z-30 hidden flex-col border-b border-line bg-paper px-6 pt-2 pb-6 text-base font-semibold shadow-lift data-open:flex lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-7 lg:gap-y-3 lg:border-0 lg:bg-transparent lg:p-0 lg:text-[15px] lg:shadow-none">
+      <div class="group relative border-b border-line lg:border-0">
+        <a href="/docs/installation"  aria-current="page"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus flex min-h-12 items-center gap-1.5 lg:inline-flex lg:min-h-0">
+          Documentation
+          <svg class="hidden transition group-hover:rotate-180 group-focus-within:rotate-180 lg:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </a>
+
+        <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+                          <li>
+                <p id="versions-php" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">PHP</p>
+                <ul aria-labelledby="versions-php" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 2.2.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                      <li>
+                      <a href="/1.x/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 1.12.2
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                          <li>
+                <p id="versions-rust" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">Rust</p>
+                <ul aria-labelledby="versions-rust" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/rust/docs/installation"  aria-current="true"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 0.1.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                      </ul>
+        </div>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="/bootcamp/introduction"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">Bootcamp</a>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="https://github.com/hotwired-laravel/turbo-laravel-rust" class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus inline-flex items-center gap-1.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 3.3 5.6 3.6 5.6 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+          Source code
+        </a>
+      </div>
+
+      <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">rust v0.x</span>
+
+      <form action="/search" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
+        <label class="flex min-h-11 min-w-[216px] cursor-text items-center gap-2 rounded-[10px] border-[1.5px] border-line-control bg-paper-raised px-3 py-[9px] text-ink-subtle focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus">
+          <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.4-4.4"></path></svg>
+          <span class="sr-only">Search the docs</span>
+          <input data-search-target="web" type="search" name="q" placeholder="Search the docs" class="search-input w-0 min-w-0 flex-1 bg-transparent text-base leading-5 font-normal text-ink placeholder:text-ink-subtle focus:outline-none lg:text-[15px]">
+          <kbd class="hidden rounded-md border border-line bg-paper-sunken px-1.5 py-px font-code text-xs font-medium text-ink-subtle lg:inline">/</kbd>
+        </label>
+      </form>
+    </div>
+  </nav>
+</header>
+
+        <div class="mx-auto flex max-w-[1248px] flex-wrap items-start gap-x-12 gap-y-8 px-6 pt-12 pb-24">
+  
+  <details class="doc-side-mobile w-full rounded-[10px] border border-line bg-paper-raised lg:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+      <span class="min-w-0 truncate"><span class="text-ink-subtle">Getting Started /</span> Overview</span>
+      <svg class="shrink-0 transition [[open]>summary>&]:rotate-180" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <nav aria-label="Documentation" class="doc-side border-t border-line px-2 pt-4 pb-3">
+      <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview"  aria-current="page" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <nav aria-label="Documentation" class="doc-side sticky top-6 hidden max-h-[calc(100vh-3rem)] max-w-[232px] min-w-0 flex-[1_1_220px] overflow-y-auto lg:block">
+    <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview"  aria-current="page" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+  </nav>
+
+  
+  <main class="max-w-[720px] min-w-0 flex-[999_1_560px]">
+    <article class="doc-article" data-kind="rust">
+              <p class="mb-3 text-sm leading-5 text-ink-subtle">
+          <a href="/rust/docs/installation" class="text-ink-subtle hover:text-ink">Docs</a>
+          <span aria-hidden="true">/</span>
+          Getting Started
+        </p>
+      
+              <h1 id="top" class="doc-title">Overview</h1>
+      
+      
+      <div class="doc-body">
+        
+
+<p>It's highly recommended that you read the <a href="https://turbo.hotwired.dev/handbook/introduction">Turbo Handbook</a> before continuing. However, we'll provide a quick intro here and link to the Turbo documentation when relevant.</p>
+
+<p>Turbo is the heart of Hotwire. In essence, it's a JavaScript library that turns regular web applications (aka. multi-page web applications) into something that <em>feels</em> like a single-page application (SPA).</p>
+
+<p>It provides a set of components that allow us to build modern web applications with minimal JavaScript. It relies on sending <strong>H</strong>TML <strong>O</strong>ver <strong>T</strong>he <strong>Wire</strong> (hence the name) instead of JSON, which is how JavaScript-heavy web applications are typically built, consuming some sort of JSON API.</p>
+
+<p>That fits Laravel Rust well: your handlers already render <a href="https://laravel.com/rust/docs/views">MiniJinja templates</a>, and Turbo makes those server-rendered pages feel instant.</p>
+
+<h2 id="turbo-drive">Turbo Drive</h2>
+
+<p>When Turbo is started in the browser, it intercepts link clicks and form submissions and converts them into fetch requests (aka. AJAX) instead of letting the browser do a full page refresh. The component in Turbo that handles this behavior is called <a href="https://turbo.hotwired.dev/handbook/drive">Turbo Drive</a>.</p>
+
+<p>Turbo Drive does the heavy lifting of the <em>SPA feel</em> in our application. Just by turning it on, the improvement in <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Perceived_performance">perceived performance</a> should be noticeable. By default, Turbo <em>replaces</em> the contents of the page's <code>&lt;body&gt;</code> tag with the one from the response to the link click or form submission.</p>
+
+<p>Since Turbo 8, we can also instruct Turbo to <a href="https://turbo.hotwired.dev/handbook/page_refreshes"><em>morph</em> the page</a> instead of just replacing its contents, by adding meta tags to the pages where we want it enabled:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">html</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-html">&lt;<span class="hl-keyword">meta</span> <span class="hl-property">name</span>=&quot;turbo-refresh-method&quot; <span class="hl-property">content</span>=&quot;morph&quot;&gt;
+&lt;<span class="hl-keyword">meta</span> <span class="hl-property">name</span>=&quot;turbo-refresh-scroll&quot; <span class="hl-property">content</span>=&quot;preserve&quot;&gt;</code></pre>
+</div>
+
+<p>Turbo Laravel provides a template function that renders these tags for you, and checks their values:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">jinja</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-jinja"><span class="hl-injection">{{ <span class="hl-property">turbo_refreshes_with</span>(<span class="hl-property">method</span>=&quot;<span class="hl-value">morph</span>&quot;, <span class="hl-property">scroll</span>=&quot;<span class="hl-value">preserve</span>&quot;) }}</span></code></pre>
+</div>
+
+<h2 id="turbo-frames">Turbo Frames</h2>
+
+<p>Turbo Drive does a lot for us, and with <em>morphing</em> it gets even more powerful, but sometimes you may want to <a href="https://turbo.hotwired.dev/handbook/frames">decompose a page into independent sections</a>. For these use cases, Turbo offers <em>Turbo Frames</em>.</p>
+
+<p>Turbo Frames are custom HTML tags that Turbo provides. You can think of them as "modern iframes", if you will. When link clicks or form submissions happen inside a Turbo Frame, instead of replacing or morphing the entire page, Turbo only updates that specific Turbo Frame's content. It does so by extracting the <em>matching Turbo Frame</em> (one with the same DOM ID) from the response.</p>
+
+<p>Here's how you can use Turbo Frames:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">html</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-html">&lt;<span class="hl-keyword">turbo-frame</span> <span class="hl-property">id</span>=&quot;my_frame&quot;&gt;
+    &lt;<span class="hl-keyword">h1</span>&gt;Hello, World!&lt;/<span class="hl-keyword">h1</span>&gt;
+
+    &lt;<span class="hl-keyword">a</span> <span class="hl-property">href</span>=&quot;/somewhere&quot;&gt;Click me&lt;/<span class="hl-keyword">a</span>&gt;
+&lt;/<span class="hl-keyword">turbo-frame</span>&gt;</code></pre>
+</div>
+
+<p>You may want a Turbo Frame to fetch its contents immediately instead of waiting for a user interaction. For that, add a <code>src</code> attribute with the URL Turbo should fetch the content from. This technique is called <a href="https://turbo.hotwired.dev/handbook/frames#lazy-loading-frames">lazy-loading Turbo Frames</a>. Add <code>loading="lazy"</code> so Turbo only fetches the content when the frame becomes visible:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">jinja</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-jinja">&lt;<span class="hl-keyword">turbo-frame</span> <span class="hl-property">id</span>=&quot;my_frame&quot; <span class="hl-property">src</span>=&quot;<span class="hl-injection">{{ <span class="hl-property">route</span>(<span class="hl-property">&quot;posts</span>::index&quot;) }}</span>&quot; <span class="hl-property">loading</span>=&quot;lazy&quot;&gt;
+    &lt;<span class="hl-keyword">p</span>&gt;Loading...&lt;/<span class="hl-keyword">p</span>&gt;
+&lt;/<span class="hl-keyword">turbo-frame</span>&gt;</code></pre>
+</div>
+
+<p>You may also trigger a Turbo Frame with forms and links that are <em>outside</em> of the frame tag by adding a <code>data-turbo-frame</code> attribute to the link, form, or submit button, passing the ID of the Turbo Frame:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">html</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-html">&lt;<span class="hl-keyword">div</span>&gt;
+    &lt;<span class="hl-keyword">a</span> <span class="hl-property">href</span>=&quot;/somewhere&quot; <span class="hl-property">data-turbo-frame</span>=&quot;my_frame&quot;&gt;I'm a link&lt;/<span class="hl-keyword">a</span>&gt;
+
+    &lt;<span class="hl-keyword">turbo-frame</span> <span class="hl-property">id</span>=&quot;my_frame&quot;&gt;
+        ...
+    &lt;/<span class="hl-keyword">turbo-frame</span>&gt;
+&lt;/<span class="hl-keyword">div</span>&gt;</code></pre>
+</div>
+
+<h2 id="turbo-streams">Turbo Streams</h2>
+
+<p>Turbo Drive and Turbo Frames allow us to build A LOT of different kinds of interactions. However, sometimes you may want to update multiple sections of a page after a form submission, for instance. For those use cases, Turbo provides another custom HTML tag called <a href="https://turbo.hotwired.dev/handbook/streams">Turbo Streams</a>.</p>
+
+<p>Turbo annotates the form submissions it intercepts, which tells our back-end application that Turbo is <em>on</em>, so we can return a special type of response that only contains Turbo Streams. Turbo does so by adding the <code>text/vnd.turbo-stream.html</code> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/MIME_types/Common_types">MIME type</a> to the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept"><code>Accept</code> header</a>.</p>
+
+<p>Turbo Streams allow for more fine-grained control over page updates. For instance, here's a Turbo Stream that appends a new comment to a comments section:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">html</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-html">&lt;<span class="hl-keyword">turbo-stream</span> <span class="hl-property">action</span>=&quot;append&quot; <span class="hl-property">target</span>=&quot;comments&quot;&gt;
+    &lt;<span class="hl-keyword">template</span>&gt;
+        ...
+    &lt;/<span class="hl-keyword">template</span>&gt;
+&lt;/<span class="hl-keyword">turbo-stream</span>&gt;</code></pre>
+</div>
+
+<p>The <code>append</code> action adds the contents of the <code>&lt;template&gt;</code> tag to the element whose DOM ID matches the <code>target</code> attribute, so <code>#comments</code> in this case.</p>
+
+<p>There are 8 <em>default</em> Turbo Stream actions in Turbo:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Action</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>append</code></td>
+  <td>Appends the contents of the <code>&lt;template&gt;</code> tag into the target or targets</td>
+</tr>
+<tr>
+  <td><code>prepend</code></td>
+  <td>Prepends the contents of the <code>&lt;template&gt;</code> tag to the target or targets</td>
+</tr>
+<tr>
+  <td><code>update</code></td>
+  <td>Updates the target or targets with the contents of the <code>&lt;template&gt;</code> tag (keeps the targeted elements around)</td>
+</tr>
+<tr>
+  <td><code>replace</code></td>
+  <td>Replaces the target or targets with the contents of the <code>&lt;template&gt;</code> tag (actually removes the targets)</td>
+</tr>
+<tr>
+  <td><code>before</code></td>
+  <td>Inserts the contents of the <code>&lt;template&gt;</code> tag <em>before</em> the targeted elements</td>
+</tr>
+<tr>
+  <td><code>after</code></td>
+  <td>Inserts the contents of the <code>&lt;template&gt;</code> tag <em>after</em> the targeted elements</td>
+</tr>
+<tr>
+  <td><code>remove</code></td>
+  <td>Removes the targeted elements (doesn't require a <code>&lt;template&gt;</code> tag)</td>
+</tr>
+<tr>
+  <td><code>refresh</code></td>
+  <td>Signals Turbo Drive to do a page refresh (requires neither a <code>&lt;template&gt;</code> tag nor a target)</td>
+</tr>
+</tbody>
+</table>
+
+<p>All the default actions, except <code>refresh</code>, require a <code>target</code> or a <code>targets</code> attribute. The <code>target</code> attribute expects the DOM ID of the target element, while the <code>targets</code> attribute expects a CSS selector matching the target element(s).</p>
+
+<p>Turbo also allows us to create our own <a href="https://turbo.hotwired.dev/handbook/streams#custom-actions">custom actions</a>:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">js</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-js"><span class="hl-keyword">import</span> { StreamActions } <span class="hl-keyword">from</span> <span class="hl-value">&quot;@hotwired/turbo&quot;</span>
+
+<span class="hl-type">StreamActions</span>.<span class="hl-property">log</span> = <span class="hl-keyword">function</span> () {
+  console.<span class="hl-property">log</span>(<span class="hl-keyword">this</span>.<span class="hl-property">getAttribute</span>(<span class="hl-value">&quot;message&quot;</span>))
+}</code></pre>
+</div>
+
+<p>Which we can use like so:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">html</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-html">&lt;<span class="hl-keyword">turbo-stream</span> <span class="hl-property">action</span>=&quot;log&quot; <span class="hl-property">message</span>=&quot;Hello World&quot;&gt;&lt;/<span class="hl-keyword">turbo-stream</span>&gt;</code></pre>
+</div>
+
+<p>So far, this has all been vanilla Hotwire and Turbo. In Rust, each of these actions is a function that returns a stream, which is also a response:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span>stream<span class="hl-operator">;</span>
+
+<span class="hl-keyword">let</span> stream <span class="hl-operator">=</span> stream<span class="hl-operator">::</span><span class="hl-property">append</span><span class="hl-operator">(</span><span class="hl-value">&quot;comments&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;Hello, World!&quot;</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+
+<span class="hl-property">assert_eq!</span><span class="hl-operator">(</span>
+    stream<span class="hl-operator">.</span><span class="hl-property">render</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">?</span><span class="hl-operator">.</span><span class="hl-property">into_string</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">,</span>
+    <span class="hl-value">r#&quot;&lt;turbo-stream action=&quot;append&quot; target=&quot;comments&quot;&gt;&lt;template&gt;Hello, World!&lt;/template&gt;&lt;/turbo-stream&gt;&quot;#</span><span class="hl-operator">,</span>
+<span class="hl-operator">)</span><span class="hl-operator">;</span></code></pre>
+</div>
+
+<p>The rest of these docs cover what Turbo Laravel adds on top: <a href="/rust/docs/turbo-streams">Turbo Streams</a> from your handlers, <a href="/rust/docs/broadcasting">broadcasting</a> them over WebSockets, <a href="/rust/docs/helpers">template helpers</a>, the <a href="/rust/docs/validation-response-redirects">middleware</a> that keeps redirects working with Turbo, <a href="/rust/docs/hotwire-native">Hotwire Native</a> and <a href="/rust/docs/testing">testing</a>.</p>
+
+<h2 id="stimulus">Stimulus</h2>
+
+<p>Turbo covers navigation and page updates. For the sprinkles of JavaScript behavior a page still needs, such as toggling a menu or copying to the clipboard, Hotwire's companion is <a href="https://stimulus.hotwired.dev">Stimulus</a>. Install it with npm, as <code>@hotwired/stimulus</code>. Turbo Laravel doesn't wrap it, so follow its handbook.</p>
+
+      </div>
+    </article>
+
+          <nav aria-label="Pagination" class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 border-t border-line pt-8">
+                  <a href="/rust/docs/installation" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Previous
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">Installation</span>
+          </a>
+                  <a href="/rust/docs/conventions" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus items-end text-right">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">Conventions</span>
+          </a>
+              </nav>
+      </main>
+
+  
+      <aside aria-label="On this page" class="sticky top-6 hidden flex-[0_0_200px] flex-col gap-2.5 text-sm leading-5 min-[1100px]:flex">
+      <p class="mb-0.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">On this page</p>
+      <a href="#top" class="font-semibold text-ink hover:underline hover:underline-offset-3">Overview</a>
+              <a href="#turbo-drive" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Turbo Drive</a>
+              <a href="#turbo-frames" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Turbo Frames</a>
+              <a href="#turbo-streams" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Turbo Streams</a>
+              <a href="#stimulus" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Stimulus</a>
+            <a href="https://github.com/hotwired-laravel/turbo-laravel-rust/edit/0.x/docs/overview.md" class="mt-3.5 inline-flex items-center gap-1.5 border-t border-line pt-3.5 text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Edit this page on GitHub</a>
+    </aside>
+  </div>
+
+        <footer class="border-t border-[#243046] bg-ink text-night-muted">
+  <div class="mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-x-12 gap-y-6 px-6 py-12 text-[15px] leading-6">
+    <div class="flex max-w-[560px] flex-col gap-1.5">
+      <span class="font-display text-xl font-bold tracking-[-0.02em] text-night-ink"><span class="text-syntax-keyword">Turbo</span> Laravel</span>
+      <span>Maintained by <a href="https://tonysm.com" class="underline hover:text-night-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Tony Messias</a>. A <em>community project</em>, not affiliated with Laravel or 37signals.</span>
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+              <a href="/docs/installation" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Documentation</a>
+              <a href="/bootcamp/introduction" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Bootcamp</a>
+              <a href="https://github.com/hotwired-laravel/turbo-laravel" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">GitHub</a>
+              <a href="https://hotwired.dev/" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Hotwire</a>
+          </nav>
+  </div>
+</footer>
+    </body>
+</html>

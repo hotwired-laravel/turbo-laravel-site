@@ -34,8 +34,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-cqHj4bsv.css">
-        <script defer type="module" src="/assets/build/assets/main-B2QLDe1R.js"></script>
+                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+        <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
         <header class="relative border-b border-line bg-paper" data-controller="menu" data-action="keydown.esc@window->menu#dismiss click@window->menu#closeOnOutsideClick search:reveal@window->menu#open">
@@ -56,17 +56,35 @@
         </a>
 
         <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
-          <ul class="flex flex-col gap-1 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
-            <li>
-              <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
-                Version 2.2.0
-                <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
-              </a>
-            </li>
-            <li>
-              <a href="/1.x/docs/installation"  class="flex rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">Version 1.12.2</a>
-            </li>
-          </ul>
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+                          <li>
+                <p id="versions-php" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">PHP</p>
+                <ul aria-labelledby="versions-php" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 2.2.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                      <li>
+                      <a href="/1.x/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 1.12.2
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                          <li>
+                <p id="versions-rust" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">Rust</p>
+                <ul aria-labelledby="versions-rust" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/rust/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 0.1.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                      </ul>
         </div>
       </div>
 
@@ -83,7 +101,7 @@
 
       <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">v2.x</span>
 
-      <form action="/docs/search" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
+      <form action="/search" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
         <label class="flex min-h-11 min-w-[216px] cursor-text items-center gap-2 rounded-[10px] border-[1.5px] border-line-control bg-paper-raised px-3 py-[9px] text-ink-subtle focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus">
           <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.4-4.4"></path></svg>
           <span class="sr-only">Search the docs</span>
@@ -95,7 +113,12 @@
   </nav>
 </header>
 
-        <main>
+        
+<script>
+  try { document.documentElement.dataset.language = localStorage.getItem("turbo-laravel:language") === "rust" ? "rust" : "php" } catch {}
+</script>
+
+<main data-controller="language">
   
   <section class="mx-auto flex max-w-[1248px] flex-col items-center gap-7 px-6 pt-24 pb-[88px] text-center">
     <h1 class="max-w-[15ch] font-display text-[clamp(44px,7vw,80px)] leading-none font-extrabold tracking-[-0.035em]">
@@ -113,7 +136,7 @@
 
     <div data-controller="clipboard" class="group mt-2 flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
       <span class="text-wire" aria-hidden="true">$</span>
-      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">composer require hotwired-laravel/turbo-laravel</span>
+      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap"><span data-lang="php">composer require hotwired-laravel/turbo-laravel</span><span data-lang="rust">cargo add turbo-laravel</span></span>
       <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword"><svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button>
     </div>
   </section>
@@ -217,9 +240,18 @@
         </div>
 
         <div class="min-w-0 flex-[1.4_1_480px] pr-2 pb-2">
-          <div  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-wire">
+          <div  data-chrome  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-wire">
+      <div class="flex min-h-9 items-center gap-2 bg-code-chrome px-4 py-1.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
+      <span class="size-2 shrink-0 rounded-full bg-wire"></span>
+
+      
+              <div role="group" aria-label="Language" class="ml-auto flex shrink-0 gap-1">
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">Blade</button>
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">MiniJinja</button>
+                  </div>
+          </div>
   
-  <pre class="overflow-x-auto"><code class="language-blade"><span class="hl-comment">{{-- chirps/show.blade.php --}}</span>
+  <div data-lang="php"><pre class="overflow-x-auto"><code class="language-blade"><span class="hl-comment">{{-- chirps/show.blade.php --}}</span>
 &lt;<span class="hl-keyword">x-turbo::frame</span> <span class="hl-property">:id</span>=&quot;$chirp&quot;&gt;
     &lt;<span class="hl-keyword">p</span>&gt;{{ <span class="hl-variable">$chirp</span>-&gt;<span class="hl-property">content</span> }}&lt;/<span class="hl-keyword">p</span>&gt;
     &lt;<span class="hl-keyword">a</span> <span class="hl-property">href</span>=&quot;{{ <span class="hl-property">route</span>(<span class="hl-value">'chirps.edit'</span>, <span class="hl-variable">$chirp</span>) }}&quot;&gt;Edit&lt;/<span class="hl-keyword">a</span>&gt;
@@ -229,7 +261,18 @@
 &lt;<span class="hl-keyword">x-turbo::frame</span> <span class="hl-property">:id</span>=&quot;$chirp&quot;&gt;
     &lt;<span class="hl-keyword">form</span> <span class="hl-property">action</span>=&quot;{{ <span class="hl-property">route</span>(<span class="hl-value">'chirps.update'</span>, <span class="hl-variable">$chirp</span>) }}&quot;&gt;...&lt;/<span class="hl-keyword">form</span>&gt;
 &lt;/<span class="hl-keyword">x-turbo::frame</span>&gt;
-</code></pre>
+</code></pre></div>
+                          <div data-lang="rust"><pre class="overflow-x-auto"><code class="language-twig"><span class="hl-comment">{# chirps/show.html #}</span>
+&lt;<span class="hl-keyword">turbo-frame</span> <span class="hl-property">id</span>=&quot;<span class="hl-injection">{{ <span class="hl-property">dom_id</span>(chirp) }}</span>&quot;&gt;
+    &lt;<span class="hl-keyword">p</span>&gt;<span class="hl-injection">{{ chirp.<span class="hl-property">content</span> }}</span>&lt;/<span class="hl-keyword">p</span>&gt;
+    &lt;<span class="hl-keyword">a</span> <span class="hl-property">href</span>=&quot;<span class="hl-injection">{{ <span class="hl-property">route</span>(<span class="hl-property">&quot;chirps</span>::edit&quot;, chirp) }}</span>&quot;&gt;Edit&lt;/<span class="hl-keyword">a</span>&gt;
+&lt;/<span class="hl-keyword">turbo-frame</span>&gt;
+
+<span class="hl-comment">{# chirps/edit.html #}</span>
+&lt;<span class="hl-keyword">turbo-frame</span> <span class="hl-property">id</span>=&quot;<span class="hl-injection">{{ <span class="hl-property">dom_id</span>(chirp) }}</span>&quot;&gt;
+    &lt;<span class="hl-keyword">form</span> <span class="hl-property">action</span>=&quot;<span class="hl-injection">{{ <span class="hl-property">route</span>(<span class="hl-property">&quot;chirps</span>::update&quot;, chirp) }}</span>&quot;&gt;...&lt;/<span class="hl-keyword">form</span>&gt;
+&lt;/<span class="hl-keyword">turbo-frame</span>&gt;
+</code></pre></div>
 </div>
         </div>
       </section>
@@ -241,9 +284,18 @@
         </div>
 
         <div class="min-w-0 flex-[1.4_1_480px] pr-2 pb-2">
-          <div  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-ember">
+          <div  data-chrome  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-ember">
+      <div class="flex min-h-9 items-center gap-2 bg-code-chrome px-4 py-1.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
+      <span class="size-2 shrink-0 rounded-full bg-ember"></span>
+
+      
+              <div role="group" aria-label="Language" class="ml-auto flex shrink-0 gap-1">
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">PHP</button>
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust</button>
+                  </div>
+          </div>
   
-  <pre class="overflow-x-auto"><code class="language-php"><span class="hl-keyword">class</span> <span class="hl-type">Comment</span> <span class="hl-keyword">extends</span> <span class="hl-type">Model</span>
+  <div data-lang="php"><pre class="overflow-x-auto"><code class="language-php"><span class="hl-keyword">class</span> <span class="hl-type">Comment</span> <span class="hl-keyword">extends</span> <span class="hl-type">Model</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">Broadcasts</span>;
 }
@@ -254,7 +306,22 @@
 <span class="hl-variable">$comment</span>-&gt;<span class="hl-property">broadcastPrependTo</span>(<span class="hl-variable">$post</span>)
     -&gt;<span class="hl-property">toOthers</span>()
     -&gt;<span class="hl-property">later</span>();
-</code></pre>
+</code></pre></div>
+                          <div data-lang="rust"><pre class="overflow-x-auto"><code class="language-rust"><span class="hl-attribute">#<span class="hl-operator">[</span>turbo<span class="hl-operator">::</span><span class="hl-property">broadcasts</span></span><span class="hl-operator">(</span>to <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-operator">,</span> manual<span class="hl-operator">)</span><span class="hl-operator">]</span>
+<span class="hl-attribute">#<span class="hl-operator">[</span>model</span><span class="hl-operator">]</span>
+<span class="hl-keyword">pub</span> <span class="hl-keyword">struct</span> <span class="hl-type">Comment</span> <span class="hl-operator">{</span>
+    <span class="hl-keyword">pub</span> id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> post_id<span class="hl-operator">:</span> <span class="hl-type">i64</span><span class="hl-operator">,</span>
+    <span class="hl-keyword">pub</span> body<span class="hl-operator">:</span> <span class="hl-type">String</span><span class="hl-operator">,</span>
+<span class="hl-operator">}</span>
+
+<span class="hl-comment">// And then...</span>
+<span class="hl-keyword">let</span> comment <span class="hl-operator">=</span> <span class="hl-property">create!</span><span class="hl-operator">(</span><span class="hl-type">Comment</span> <span class="hl-operator">{</span> post_id<span class="hl-operator">:</span> post<span class="hl-operator">.</span>id<span class="hl-operator">,</span> body<span class="hl-operator">:</span> form<span class="hl-operator">.</span>body <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+
+comment<span class="hl-operator">.</span><span class="hl-property">broadcast_prepend</span><span class="hl-operator">(</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-property">to_others</span><span class="hl-operator">(</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+</code></pre></div>
 </div>
         </div>
       </section>
@@ -267,11 +334,19 @@
 
         <div class="min-w-0 flex-[1.4_1_480px] pr-2 pb-2">
           <div  data-chrome  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-wire">
-      <div class="flex items-center gap-2 bg-code-chrome px-4 py-2.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
-      <span class="size-2 rounded-full bg-wire"></span>app/Http/Controllers/ChirpsController.php
-    </div>
+      <div class="flex min-h-9 items-center gap-2 bg-code-chrome px-4 py-1.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
+      <span class="size-2 shrink-0 rounded-full bg-wire"></span>
+
+              <span class="truncate"  data-lang="php" >app/Http/Controllers/ChirpsController.php</span>
+              <span class="truncate"  data-lang="rust" >src/handlers/chirps.rs</span>
+      
+              <div role="group" aria-label="Language" class="ml-auto flex shrink-0 gap-1">
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">PHP</button>
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust</button>
+                  </div>
+          </div>
   
-  <pre class="overflow-x-auto"><code class="language-php"><span class="hl-keyword">class</span> <span class="hl-type">ChirpsController</span>
+  <div data-lang="php"><pre class="overflow-x-auto"><code class="language-php"><span class="hl-keyword">class</span> <span class="hl-type">ChirpsController</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">InteractsWithHotwireNativeNavigation</span>;
 
@@ -286,7 +361,20 @@
         )-&gt;<span class="hl-property">with</span>(<span class="hl-value">'notice'</span>, <span class="hl-property">__</span>(<span class="hl-value">'Chirp created.'</span>));
     }
 }
-</code></pre>
+</code></pre></div>
+                          <div data-lang="rust"><pre class="overflow-x-auto"><code class="language-rust"><span class="hl-keyword">use</span> turbo<span class="hl-operator">::</span><span class="hl-type">Native</span><span class="hl-operator">;</span>
+
+<span class="hl-keyword">pub</span> <span class="hl-keyword">async</span> <span class="hl-keyword">fn</span> <span class="hl-property">store</span><span class="hl-operator">(</span>
+    native<span class="hl-operator">:</span> <span class="hl-type">Native</span><span class="hl-operator">,</span>
+    <span class="hl-type">Valid</span><span class="hl-operator">(</span>form<span class="hl-operator">)</span><span class="hl-operator">:</span> <span class="hl-type">Valid</span><span class="hl-operator">&lt;</span><span class="hl-type">StoreChirp</span><span class="hl-operator">&gt;</span><span class="hl-operator">,</span>
+<span class="hl-operator">)</span> <span class="hl-operator">-&gt;</span> laravel<span class="hl-operator">::</span><span class="hl-type">Result</span><span class="hl-operator">&lt;</span><span class="hl-type">Redirect</span><span class="hl-operator">&gt;</span> <span class="hl-operator">{</span>
+    <span class="hl-property">create!</span><span class="hl-operator">(</span><span class="hl-type">Chirp</span> <span class="hl-operator">{</span> content<span class="hl-operator">:</span> form<span class="hl-operator">.</span>content <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span>
+
+    <span class="hl-type">Ok</span><span class="hl-operator">(</span>native
+        <span class="hl-operator">.</span><span class="hl-property">recede_or</span><span class="hl-operator">(</span><span class="hl-property">redirect!</span><span class="hl-operator">(</span>chirps<span class="hl-operator">::</span>index<span class="hl-operator">)</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-property">with</span><span class="hl-operator">(</span><span class="hl-value">&quot;notice&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;Chirp created.&quot;</span><span class="hl-operator">)</span><span class="hl-operator">)</span>
+<span class="hl-operator">}</span>
+</code></pre></div>
 </div>
         </div>
       </section>
@@ -299,11 +387,19 @@
 
         <div class="min-w-0 flex-[1.4_1_480px] pr-2 pb-2">
           <div  data-chrome  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-ember">
-      <div class="flex items-center gap-2 bg-code-chrome px-4 py-2.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
-      <span class="size-2 rounded-full bg-ember"></span>tests/Feature/CreatesChirpsTest.php
-    </div>
+      <div class="flex min-h-9 items-center gap-2 bg-code-chrome px-4 py-1.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
+      <span class="size-2 shrink-0 rounded-full bg-ember"></span>
+
+              <span class="truncate"  data-lang="php" >tests/Feature/CreatesChirpsTest.php</span>
+              <span class="truncate"  data-lang="rust" >tests/chirps.rs</span>
+      
+              <div role="group" aria-label="Language" class="ml-auto flex shrink-0 gap-1">
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">PHP</button>
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust</button>
+                  </div>
+          </div>
   
-  <pre class="overflow-x-auto"><code class="language-php"><span class="hl-property">it</span>(<span class="hl-value">'creates chirps'</span>, <span class="hl-keyword">function</span> () {
+  <div data-lang="php"><pre class="overflow-x-auto"><code class="language-php"><span class="hl-property">it</span>(<span class="hl-value">'creates chirps'</span>, <span class="hl-keyword">function</span> () {
     <span class="hl-variable">$response</span> = <span class="hl-variable">$this</span>-&gt;<span class="hl-property">turbo</span>()-&gt;<span class="hl-property">post</span>(<span class="hl-property">route</span>(<span class="hl-value">'chirps.store'</span>), [
         <span class="hl-value">'content'</span> =&gt; <span class="hl-value">'Test Chirp'</span>,
     ]);
@@ -316,7 +412,21 @@
                 -&gt;<span class="hl-property">see</span>(<span class="hl-value">'Test Chirp'</span>))
     );
 });
-</code></pre>
+</code></pre></div>
+                          <div data-lang="rust"><pre class="overflow-x-auto"><code class="language-rust"><span class="hl-attribute">#<span class="hl-operator">[</span>laravel<span class="hl-operator">::</span>test</span><span class="hl-operator">]</span>
+<span class="hl-keyword">async</span> <span class="hl-keyword">fn</span> <span class="hl-property">creates_chirps</span><span class="hl-operator">(</span>app<span class="hl-operator">:</span> <span class="hl-type">Application</span><span class="hl-operator">)</span> <span class="hl-operator">{</span>
+    app<span class="hl-operator">.</span><span class="hl-property">post</span><span class="hl-operator">(</span><span class="hl-value">&quot;/chirps&quot;</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-property">turbo</span><span class="hl-operator">(</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-property">form</span><span class="hl-operator">(</span><span class="hl-operator">[</span><span class="hl-operator">(</span><span class="hl-value">&quot;content&quot;</span><span class="hl-operator">,</span> <span class="hl-value">&quot;Test Chirp&quot;</span><span class="hl-operator">)</span><span class="hl-operator">]</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-keyword">await</span>
+        <span class="hl-operator">.</span><span class="hl-property">assert_turbo_stream</span><span class="hl-operator">(</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-property">count</span><span class="hl-operator">(</span><span class="hl-number">1</span><span class="hl-operator">)</span>
+        <span class="hl-operator">.</span><span class="hl-property">has</span><span class="hl-operator">(</span><span class="hl-operator">|</span>stream<span class="hl-operator">|</span> stream
+            <span class="hl-operator">.</span><span class="hl-property">target</span><span class="hl-operator">(</span><span class="hl-value">&quot;chirps&quot;</span><span class="hl-operator">)</span>
+            <span class="hl-operator">.</span><span class="hl-property">action</span><span class="hl-operator">(</span><span class="hl-value">&quot;prepend&quot;</span><span class="hl-operator">)</span>
+            <span class="hl-operator">.</span><span class="hl-property">see</span><span class="hl-operator">(</span><span class="hl-value">&quot;Test Chirp&quot;</span><span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+<span class="hl-operator">}</span>
+</code></pre></div>
 </div>
         </div>
       </section>
@@ -348,32 +458,66 @@
 
         <div class="min-w-0 flex-[1.3_1_460px] pr-2 pb-2">
           <div  data-chrome  class="code-panel overflow-hidden rounded-2xl bg-code-bg text-code-ink shadow-wire">
-      <div class="flex items-center gap-2 bg-code-chrome px-4 py-2.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
-      <span class="size-2 rounded-full bg-wire"></span>resources/boost/skills
-    </div>
+      <div class="flex min-h-9 items-center gap-2 bg-code-chrome px-4 py-1.5 font-code text-[12.5px] leading-4 font-medium text-code-muted">
+      <span class="size-2 shrink-0 rounded-full bg-wire"></span>
+
+              <span class="truncate"  data-lang="php" >resources/boost/skills</span>
+              <span class="truncate"  data-lang="rust" >.agents/skills</span>
+      
+              <div role="group" aria-label="Language" class="ml-auto flex shrink-0 gap-1">
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">PHP</button>
+                      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust</button>
+                  </div>
+          </div>
   
-  <ul class="py-3 font-code">
-                              <li class="flex flex-col gap-0.5 px-6 py-3">
-                  <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-basics</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">dom_id, turbo_stream() and the x-turbo Blade components.</span>
-                </li>
-                              <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
-                  <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-drive</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">SPA-like navigation, morphing and cache control.</span>
-                </li>
-                              <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
-                  <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-frames</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">Scoped navigation, frame targeting and lazy loading.</span>
-                </li>
-                              <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
-                  <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-streams</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">Partial page updates and real-time broadcasting.</span>
-                </li>
-                              <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
-                  <span class="text-sm leading-[22px] text-syntax-variable">developing-with-turbo-tests</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">Testing Turbo and Hotwire Native behavior in Pest or PHPUnit.</span>
-                </li>
-                          </ul>
+  <ul data-lang="php" class="py-3 font-code">
+                                  <li class="flex flex-col gap-0.5 px-6 py-3">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-basics</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">dom_id, turbo_stream() and the x-turbo Blade components.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-drive</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">SPA-like navigation, morphing and cache control.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-frames</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Scoped navigation, frame targeting and lazy loading.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">developing-with-turbo-streams</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Partial page updates and real-time broadcasting.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-variable">developing-with-turbo-tests</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Testing Turbo and Hotwire Native behavior in Pest or PHPUnit.</span>
+                  </li>
+                              </ul>
+                          <ul data-lang="rust" class="py-3 font-code">
+                                  <li class="flex flex-col gap-0.5 px-6 py-3">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">turbo-basics</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">dom_id, the frame macro and the Native extractor.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">turbo-drive</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">SPA-like navigation, morphing and cache control.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">turbo-frames</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Scoped navigation, frame targeting and lazy loading.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">turbo-streams</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Partial page updates after form submissions.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-keyword">turbo-broadcasting</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Real-time streams from #[turbo::broadcasts] models.</span>
+                  </li>
+                                  <li class="flex flex-col gap-0.5 px-6 py-3 border-t border-code-chrome">
+                    <span class="text-sm leading-[22px] text-syntax-variable">turbo-testing</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">Testing Turbo and Hotwire Native behavior with the test client.</span>
+                  </li>
+                              </ul>
 </div>
         </div>
       </div>

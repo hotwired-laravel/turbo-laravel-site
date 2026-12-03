@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://turbo-laravel.com/rust/docs/validation-response-redirects">
+<meta name="description" content="Validation Responses in Laravel Rust and Hotwire">
+<title>Validation Response | Turbo Laravel</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://turbo-laravel.com/assets/manifest/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://turbo-laravel.com/assets/manifest/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://turbo-laravel.com/assets/manifest/favicon-16x16.png">
+<link rel="manifest" href="https://turbo-laravel.com/assets/site.webmanifest">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Validation Response | Turbo Laravel" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://turbo-laravel.com/rust/docs/validation-response-redirects" />
+
+<meta property="og:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire." />
+<meta property="og:description" content="Validation Responses in Laravel Rust and Hotwire" />
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Turbo Laravel" />
+
+<!-- Twitter Card meta -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Validation Response | Turbo Laravel">
+<meta name="twitter:description" content="Validation Responses in Laravel Rust and Hotwire">
+<meta name="twitter:image" content="https://turbo-laravel.com/assets/images/turbo-laravel-meta.png?v=d7784cfa">
+<meta name="twitter:image:alt" content="Turbo Laravel, Hotwire for Laravel: HTML over the wire.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+        <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
+    </head>
+    <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
+        <header class="relative border-b border-line bg-paper" data-controller="menu" data-action="keydown.esc@window->menu#dismiss click@window->menu#closeOnOutsideClick search:reveal@window->menu#open">
+  <nav aria-label="Main" class="mx-auto flex max-w-[1248px] items-center justify-between gap-x-8 px-6 py-[18px]">
+    <a href="/" class="font-display text-2xl font-bold tracking-[-0.02em] text-ink"><span class="text-wire-strong">Turbo</span> Laravel</a>
+
+    <button type="button" class="group -mr-2 inline-flex size-11 items-center justify-center rounded-[10px] text-ink hover:bg-paper-sunken focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus lg:hidden" aria-expanded="false" aria-controls="site-menu" data-menu-target="button" data-action="menu#toggle">
+      <span class="sr-only">Menu</span>
+      <svg class="group-aria-expanded:hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="hidden group-aria-expanded:block" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+
+    <div id="site-menu" data-menu-target="panel" class="absolute inset-x-0 top-full z-30 hidden flex-col border-b border-line bg-paper px-6 pt-2 pb-6 text-base font-semibold shadow-lift data-open:flex lg:static lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-7 lg:gap-y-3 lg:border-0 lg:bg-transparent lg:p-0 lg:text-[15px] lg:shadow-none">
+      <div class="group relative border-b border-line lg:border-0">
+        <a href="/docs/installation"  aria-current="page"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus flex min-h-12 items-center gap-1.5 lg:inline-flex lg:min-h-0">
+          Documentation
+          <svg class="hidden transition group-hover:rotate-180 group-focus-within:rotate-180 lg:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </a>
+
+        <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+                          <li>
+                <p id="versions-php" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">PHP</p>
+                <ul aria-labelledby="versions-php" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 2.2.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                      <li>
+                      <a href="/1.x/docs/installation"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 1.12.2
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                          <li>
+                <p id="versions-rust" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">Rust</p>
+                <ul aria-labelledby="versions-rust" class="flex flex-col gap-1">
+                                      <li>
+                      <a href="/rust/docs/installation"  aria-current="true"  class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version 0.1.0
+                                                  <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                                              </a>
+                    </li>
+                                  </ul>
+              </li>
+                      </ul>
+        </div>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="/bootcamp/introduction"  class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">Bootcamp</a>
+      </div>
+
+      <div class="flex min-h-12 items-center border-b border-line lg:min-h-0 lg:border-0">
+        <a href="https://github.com/hotwired-laravel/turbo-laravel-rust" class="text-ink decoration-wire decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-ember focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus inline-flex items-center gap-1.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 3.3 5.6 3.6 5.6 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+          Source code
+        </a>
+      </div>
+
+      <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">rust v0.x</span>
+
+      <form action="/search" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
+        <label class="flex min-h-11 min-w-[216px] cursor-text items-center gap-2 rounded-[10px] border-[1.5px] border-line-control bg-paper-raised px-3 py-[9px] text-ink-subtle focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus">
+          <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.4-4.4"></path></svg>
+          <span class="sr-only">Search the docs</span>
+          <input data-search-target="web" type="search" name="q" placeholder="Search the docs" class="search-input w-0 min-w-0 flex-1 bg-transparent text-base leading-5 font-normal text-ink placeholder:text-ink-subtle focus:outline-none lg:text-[15px]">
+          <kbd class="hidden rounded-md border border-line bg-paper-sunken px-1.5 py-px font-code text-xs font-medium text-ink-subtle lg:inline">/</kbd>
+        </label>
+      </form>
+    </div>
+  </nav>
+</header>
+
+        <div class="mx-auto flex max-w-[1248px] flex-wrap items-start gap-x-12 gap-y-8 px-6 pt-12 pb-24">
+  
+  <details class="doc-side-mobile w-full rounded-[10px] border border-line bg-paper-raised lg:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+      <span class="min-w-0 truncate"><span class="text-ink-subtle">Essentials /</span> Validation Response</span>
+      <svg class="shrink-0 transition [[open]>summary>&]:rotate-180" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <nav aria-label="Documentation" class="doc-side border-t border-line px-2 pt-4 pb-3">
+      <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects"  aria-current="page" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <nav aria-label="Documentation" class="doc-side sticky top-6 hidden max-h-[calc(100vh-3rem)] max-w-[232px] min-w-0 flex-[1_1_220px] overflow-y-auto lg:block">
+    <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle">Getting Started</p>
+  <ul>
+          <li><a href="/rust/docs/installation" >Installation</a></li>
+          <li><a href="/rust/docs/overview" >Overview</a></li>
+          <li><a href="/rust/docs/conventions" >Conventions</a></li>
+      </ul>
+  <p class="mb-1.5 px-3 text-[13px] leading-[18px] font-semibold text-ink-subtle mt-6">Essentials</p>
+  <ul>
+          <li><a href="/rust/docs/helpers" >Helpers</a></li>
+          <li><a href="/rust/docs/turbo-frames" >Turbo Frames</a></li>
+          <li><a href="/rust/docs/turbo-streams" >Turbo Streams</a></li>
+          <li><a href="/rust/docs/broadcasting" >Broadcasting</a></li>
+          <li><a href="/rust/docs/validation-response-redirects"  aria-current="page" >Validation Redirects</a></li>
+          <li><a href="/rust/docs/csrf" >CSRF Protection</a></li>
+          <li><a href="/rust/docs/hotwire-native" >Hotwire Native</a></li>
+          <li><a href="/rust/docs/testing" >Testing</a></li>
+      </ul>
+  </nav>
+
+  
+  <main class="max-w-[720px] min-w-0 flex-[999_1_560px]">
+    <article class="doc-article" data-kind="rust">
+              <p class="mb-3 text-sm leading-5 text-ink-subtle">
+          <a href="/rust/docs/installation" class="text-ink-subtle hover:text-ink">Docs</a>
+          <span aria-hidden="true">/</span>
+          Essentials
+        </p>
+      
+              <h1 id="top" class="doc-title">Validation Response</h1>
+      
+      
+      <div class="doc-body">
+        
+
+<p>By default, when validation fails, Laravel redirects "back" to the page the request came from. This isn't usually a problem. In fact, it's the expected behavior, since that's usually the page that renders the form which triggered the request.</p>
+
+<p>However, this becomes a problem with Turbo Frames, since a form might get injected into a page that doesn't initially render it. After a failed validation, Laravel would redirect "back" to the page where the form was injected and, since that page doesn't render the form, the user would see the form disappear.</p>
+
+<p>Turbo Laravel's middleware fixes this. When a form submitted from inside a Turbo Frame fails validation, it redirects to the page that renders the form instead. Turbo follows the redirect inside the frame, and the form shows up again with its errors and the user's input, through laravel's <code>error()</code> and <code>old()</code> template functions.</p>
+
+<p>To find the form's page, it relies on the <a href="/rust/docs/conventions#resource-routes">resource route</a> convention:</p>
+
+<ul>
+<li>a failure in a <code>store</code> handler, such as <code>posts::store</code> on <code>/posts</code>, redirects to <code>create</code>, so <code>/posts/create</code>;</li>
+<li>a failure in an <code>update</code> handler, such as <code>posts::update</code> on <code>/posts/{post}</code>, redirects to <code>edit</code>, so <code>/posts/{post}/edit</code>.</li>
+</ul>
+
+<p>The redirect keeps the current route's parameters, so a nested <code>comments::store</code> on <code>/posts/{post}/comments</code> redirects to <code>/posts/{post}/comments/create</code>. If the resource has no such route, the usual redirect back applies.</p>
+
+<h2 id="other-routes">Other Routes</h2>
+
+<p>When a form isn't handled by a resource's <code>store</code> or <code>update</code>, map its handler to the form's in <code>src/app.rs</code>, by replacing the middleware the provider registered:</p>
+
+<div class="code-card group" data-controller="clipboard">
+<div class="code-card-tools"><span class="code-card-lang">rust</span><button type="button" class="code-card-copy" data-action="clipboard#copy" aria-label="Copy code">
+<svg class="group-data-copied:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg>
+<svg class="hidden group-data-copied:block" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+</button></div>
+<pre><code class="language-rust"><span class="hl-keyword">use</span> laravel<span class="hl-operator">::</span><span class="hl-type">Application</span><span class="hl-operator">;</span>
+
+<span class="hl-type">Application</span><span class="hl-operator">::</span><span class="hl-property">configure</span><span class="hl-operator">(</span><span class="hl-operator">)</span>
+    <span class="hl-operator">.</span><span class="hl-property">with_middleware</span><span class="hl-operator">(</span><span class="hl-operator">|</span>middleware<span class="hl-operator">,</span> _<span class="hl-operator">|</span> <span class="hl-operator">{</span>
+        middleware<span class="hl-operator">.</span><span class="hl-property">web</span><span class="hl-operator">(</span><span class="hl-operator">|</span>web<span class="hl-operator">|</span> <span class="hl-operator">{</span>
+            web<span class="hl-operator">.</span><span class="hl-property">remove</span><span class="hl-operator">::</span><span class="hl-operator">&lt;</span>turbo<span class="hl-operator">::</span><span class="hl-type">Middleware</span><span class="hl-operator">&gt;</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+            web<span class="hl-operator">.</span><span class="hl-property">prepend</span><span class="hl-operator">(</span>turbo<span class="hl-operator">::</span><span class="hl-type">Middleware</span><span class="hl-operator">::</span><span class="hl-property">new</span><span class="hl-operator">(</span><span class="hl-operator">)</span><span class="hl-operator">.</span><span class="hl-property">redirect_frame_failures</span><span class="hl-operator">(</span>posts<span class="hl-operator">::</span>publish<span class="hl-operator">,</span> posts<span class="hl-operator">::</span>review<span class="hl-operator">)</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+        <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">;</span>
+    <span class="hl-operator">}</span><span class="hl-operator">)</span><span class="hl-operator">;</span></code></pre>
+</div>
+
+<p>A failed validation in a frame on <code>posts::publish</code>'s route now redirects to <code>posts::review</code>'s, with the same route parameters.</p>
+
+<p>To turn the frame redirects off, use <code>turbo::Middleware::new().without_frame_redirects()</code> instead, or set <code>TURBO_FRAME_REDIRECTS=false</code> in your <code>.env</code>.</p>
+
+<h2 id="the-turbo-middleware">The Turbo Middleware</h2>
+
+<p>Turbo Laravel ships with a middleware that applies a few conventions to your responses. <strong>The provider prepends it to the <code>web</code> middleware group</strong>, so you don't need to register it. Besides the frame redirects above, it:</p>
+
+<ul>
+<li>turns a <code>302 Found</code> after a Turbo form submission into a <code>303 See Other</code>, so Turbo follows the redirect with a <code>GET</code>, as the <a href="https://turbo.hotwired.dev/handbook/drive#redirecting-after-a-form-submission">Turbo Handbook</a> requires;</li>
+<li>keeps the request's <code>X-Turbo-Request-Id</code>, so <a href="/rust/docs/broadcasting#broadcasting-page-refreshes">refresh broadcasts</a> don't refresh the page that made the change;</li>
+<li>tells templates whether the request comes from a <a href="/rust/docs/hotwire-native">Hotwire Native</a> app, for <code>is_native()</code>.</li>
+</ul>
+
+<p>The middleware must come before the session starts, so it sees the errors a failed validation flashes. That's why the example above uses <code>prepend</code>. If you add it to another group, prepend it there too.</p>
+
+      </div>
+    </article>
+
+          <nav aria-label="Pagination" class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4 border-t border-line pt-8">
+                  <a href="/rust/docs/broadcasting" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Previous
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">Broadcasting</span>
+          </a>
+                  <a href="/rust/docs/csrf" class="flex flex-col gap-1 rounded-xl border border-line bg-paper-raised px-5 py-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus items-end text-right">
+            <span class="inline-flex items-center gap-1 text-[13px] leading-[18px] text-ink-subtle">
+                              Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+                          </span>
+            <span class="font-display text-xl leading-7 font-bold">CSRF Protection</span>
+          </a>
+              </nav>
+      </main>
+
+  
+      <aside aria-label="On this page" class="sticky top-6 hidden flex-[0_0_200px] flex-col gap-2.5 text-sm leading-5 min-[1100px]:flex">
+      <p class="mb-0.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">On this page</p>
+      <a href="#top" class="font-semibold text-ink hover:underline hover:underline-offset-3">Validation Response</a>
+              <a href="#other-routes" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Other Routes</a>
+              <a href="#the-turbo-middleware" class="text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">The Turbo Middleware</a>
+            <a href="https://github.com/hotwired-laravel/turbo-laravel-rust/edit/0.x/docs/validation-response-redirects.md" class="mt-3.5 inline-flex items-center gap-1.5 border-t border-line pt-3.5 text-ink-muted hover:text-ink hover:underline hover:underline-offset-3">Edit this page on GitHub</a>
+    </aside>
+  </div>
+
+        <footer class="border-t border-[#243046] bg-ink text-night-muted">
+  <div class="mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-x-12 gap-y-6 px-6 py-12 text-[15px] leading-6">
+    <div class="flex max-w-[560px] flex-col gap-1.5">
+      <span class="font-display text-xl font-bold tracking-[-0.02em] text-night-ink"><span class="text-syntax-keyword">Turbo</span> Laravel</span>
+      <span>Maintained by <a href="https://tonysm.com" class="underline hover:text-night-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Tony Messias</a>. A <em>community project</em>, not affiliated with Laravel or 37signals.</span>
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+              <a href="/docs/installation" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Documentation</a>
+              <a href="/bootcamp/introduction" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Bootcamp</a>
+              <a href="https://github.com/hotwired-laravel/turbo-laravel" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">GitHub</a>
+              <a href="https://hotwired.dev/" class="hover:text-night-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Hotwire</a>
+          </nav>
+  </div>
+</footer>
+    </body>
+</html>
