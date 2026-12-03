@@ -18,6 +18,7 @@ return [
 
     'current_version' => '2.2.0',
     'latest_v1' => '1.12.2',
+    'rust_version' => '0.1.0',
 
     'current_docs_index' => '/docs/installation',
     'v1_docs_index' => '/1.x/docs/installation',

@@ -4,6 +4,23 @@
   $isRust = str_starts_with($path, '/rust/');
   $section = str_starts_with($path, '/bootcamp') ? 'bootcamp' : (str_contains($path, '/docs') ? 'docs' : null);
 
+  // The first version of each language is its latest.
+  $versions = [
+    'PHP' => [
+      ['number' => $page->current_version, 'href' => $page->current_docs_index, 'current' => $section === 'docs' && ! $isV1 && ! $isRust],
+      ['number' => $page->latest_v1, 'href' => $page->v1_docs_index, 'current' => $isV1],
+    ],
+    'Rust' => [
+      ['number' => $page->rust_version, 'href' => $page->rust_docs_index, 'current' => $isRust],
+    ],
+  ];
+
+  $versionBadge = match (true) {
+    $isRust => 'rust v'.strtok($page->rust_version, '.').'.x',
+    $isV1 => 'v1.x',
+    default => 'v'.strtok($page->current_version, '.').'.x',
+  };
+
   [$searchAction, $searchLabel] = match (true) {
     $section === 'bootcamp' => ['/bootcamp/search', 'Search bootcamp'],
     $isV1 => ['/1.x/docs/search', 'Search 1.x docs'],
@@ -33,16 +50,24 @@
         </a>
 
         <div class="pb-3 lg:invisible lg:absolute lg:top-full lg:left-0 lg:z-10 lg:pt-3 lg:pb-0 lg:opacity-0 lg:transition lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
-          <ul class="flex flex-col gap-1 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
-            <li>
-              <a href="{{ $page->current_docs_index }}" @if ($section === 'docs' && ! $isV1) aria-current="true" @endif class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
-                Version {{ $page->current_version }}
-                <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
-              </a>
-            </li>
-            <li>
-              <a href="{{ $page->v1_docs_index }}" @if ($isV1) aria-current="true" @endif class="flex rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">Version {{ $page->latest_v1 }}</a>
-            </li>
+          <ul class="flex flex-col gap-3 border-l-2 border-line pl-3 text-[15px] lg:min-w-52 lg:rounded-[10px] lg:border lg:border-line lg:bg-paper-raised lg:p-2 lg:shadow-lift">
+            @foreach ($versions as $language => $languageVersions)
+              <li>
+                <p id="versions-{{ strtolower($language) }}" class="px-3 pt-1 pb-1.5 text-[13px] leading-[18px] font-semibold text-ink-subtle">{{ $language }}</p>
+                <ul aria-labelledby="versions-{{ strtolower($language) }}" class="flex flex-col gap-1">
+                  @foreach ($languageVersions as $version)
+                    <li>
+                      <a href="{{ $version['href'] }}" @if ($version['current']) aria-current="true" @endif class="flex items-center justify-between gap-4 rounded-md px-3 py-2 text-ink hover:bg-paper-sunken aria-current:bg-wire-soft">
+                        Version {{ $version['number'] }}
+                        @if ($loop->first)
+                          <span class="rounded-full bg-wire-soft px-2 font-code text-[11px] leading-[18px] font-medium text-wire-strong">latest</span>
+                        @endif
+                      </a>
+                    </li>
+                  @endforeach
+                </ul>
+              </li>
+            @endforeach
           </ul>
         </div>
       </div>
@@ -58,7 +83,7 @@
         </a>
       </div>
 
-      <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">v{{ $isV1 ? '1' : strtok($page->current_version, '.') }}.x</span>
+      <span class="hidden rounded-full border-[1.5px] border-line-control px-2.5 py-0.5 font-code text-[12.5px] leading-[18px] font-medium text-ink-muted lg:inline">{{ $versionBadge }}</span>
 
       <form action="{{ $searchAction }}" method="GET" role="search" class="order-first py-3 lg:order-none lg:py-0">
         <label class="flex min-h-11 min-w-[216px] cursor-text items-center gap-2 rounded-[10px] border-[1.5px] border-line-control bg-paper-raised px-3 py-[9px] text-ink-subtle focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus">
