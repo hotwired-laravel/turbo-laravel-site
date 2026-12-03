@@ -16,6 +16,11 @@
   // The homepage samples switch between the ports. See language_controller.js.
   $languages = ['php' => 'PHP', 'rust' => 'Rust'];
 
+  $installCommands = [
+    'php' => 'composer require hotwired-laravel/turbo-laravel',
+    'rust' => 'cargo add turbo-laravel',
+  ];
+
   $features = [
     [
       'title' => 'Decompose screens with Turbo Frames.',
@@ -116,10 +121,15 @@
       <a href="{{ $page->github_url }}" class="{{ $btnOutline }} min-h-12 px-6 py-3 text-base">View the source</a>
     </div>
 
-    <div data-controller="clipboard" class="group mt-2 flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
-      <span class="text-wire" aria-hidden="true">$</span>
-      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap"><span data-lang="php">composer require hotwired-laravel/turbo-laravel</span><span data-lang="rust">cargo add turbo-laravel</span></span>
-      <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">{!! $copyIcons !!}</button>
+    <div class="mt-2 flex max-w-full flex-wrap justify-center gap-3">
+      @foreach ($installCommands as $language => $command)
+        <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+          <span class="shrink-0 text-xs font-medium text-code-muted">{{ $languages[$language] }}</span>
+          <span class="text-wire" aria-hidden="true">$</span>
+          <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">{{ $command }}</span>
+          <button type="button" data-action="clipboard#copy" aria-label="Copy the {{ $languages[$language] }} install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">{!! $copyIcons !!}</button>
+        </div>
+      @endforeach
     </div>
   </section>
 
