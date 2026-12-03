@@ -123,7 +123,7 @@
 
     <div class="mt-2 flex max-w-full flex-wrap justify-center gap-3">
       @foreach ($installCommands as $language => $command)
-        <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+        <div data-lang="{{ $language }}" data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
           <span class="shrink-0 text-xs font-medium text-code-muted">{{ $languages[$language] }}</span>
           <span class="text-wire" aria-hidden="true">$</span>
           <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">{{ $command }}</span>
@@ -381,7 +381,7 @@
   <div class="pointer-events-none sticky bottom-0 z-40 flex justify-center px-6 pb-5">
     <div class="pointer-events-auto flex items-center gap-3 rounded-[14px] bg-code-bg py-1.5 pr-1.5 pl-4 font-code text-[13px] leading-4 font-medium text-code-muted shadow-lift ring-1 ring-code-chrome">
       <span aria-hidden="true">Code in</span>
-      <x-language-tabs class="rounded-[10px] bg-code-chrome p-1" />
+      <x-language-tabs :badges="['rust' => 'beta']" class="rounded-[10px] bg-code-chrome p-1" />
     </div>
   </div>
 </main>
