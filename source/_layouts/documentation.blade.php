@@ -87,6 +87,13 @@
         <h1 id="top" class="doc-title">{!! $doc->title !!}</h1>
       @endif
 
+      @if ($kind === 'rust' && ! $isSearch)
+        <x-note type="warning">
+          <x-slot:heading>The Rust port is in beta</x-slot:heading>
+          Its APIs may change before 1.0. If something doesn't work as these docs say, <a href="{{ $page->rust_github_url }}/issues" class="font-semibold text-wire-strong underline decoration-[1.5px] underline-offset-[3px] hover:text-ink">open an issue on GitHub</a>.
+        </x-note>
+      @endif
+
       @if ($page->video)
         <a href="{{ $page->video }}" aria-label="Play video: {{ $doc->plainTitle() }} (YouTube)" class="relative mb-3 block aspect-video overflow-hidden rounded-2xl bg-ink text-night-ink transition hover:brightness-[1.08] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus">
           <svg aria-hidden="true" viewBox="0 0 720 405" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full"><path d="M0 300 H720" stroke="#5cd8e5" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 12" opacity="0.5"></path><circle cx="640" cy="60" r="120" fill="#18253a"></circle></svg>

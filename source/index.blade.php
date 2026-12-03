@@ -381,7 +381,7 @@
   <div class="pointer-events-none sticky bottom-0 z-40 flex justify-center px-6 pb-5">
     <div class="pointer-events-auto flex items-center gap-3 rounded-[14px] bg-code-bg py-1.5 pr-1.5 pl-4 font-code text-[13px] leading-4 font-medium text-code-muted shadow-lift ring-1 ring-code-chrome">
       <span aria-hidden="true">Code in</span>
-      <x-language-tabs class="rounded-[10px] bg-code-chrome p-1" />
+      <x-language-tabs :badges="['rust' => 'beta']" class="rounded-[10px] bg-code-chrome p-1" />
     </div>
   </div>
 </main>
