@@ -33,10 +33,18 @@ jobs:
           ref: 2.x
           path: 2.x-src
 
+      - name: Checkout Rust docs
+        uses: actions/checkout@master
+        with:
+          repository: hotwired-laravel/turbo-laravel-rust
+          ref: 0.x
+          path: rust-src
+
       - name: Copy sources
         run: |
           cp -R 1.x-src/docs/ source/_v1
           cp -R 2.x-src/docs/ source/_docs
+          cp -R rust-src/docs/ source/_rust
 
       - name: Install Dependencies
         run: |

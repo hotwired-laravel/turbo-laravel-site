@@ -16,6 +16,13 @@
       'nav' => 'Documentation',
       'edit' => 'https://github.com/hotwired-laravel/turbo-laravel/edit/1.x/docs/',
     ],
+    'rust' => [
+      'menu' => $page->navigation['rust'],
+      'label' => 'Docs',
+      'home' => $page->rust_docs_index,
+      'nav' => 'Documentation',
+      'edit' => 'https://github.com/hotwired-laravel/turbo-laravel-rust/edit/0.x/docs/',
+    ],
     'bootcamp' => [
       'menu' => $page->navigation['bootcamp'],
       'label' => 'Bootcamp',

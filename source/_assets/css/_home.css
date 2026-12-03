@@ -34,3 +34,15 @@
 @media (prefers-reduced-motion: reduce) {
     .tl-new, .tl-old { animation: none; }
 }
+
+/* Homepage: PHP and Rust samples. <html data-language> picks which one shows (see language_controller.js). */
+html:not([data-language="rust"]) [data-lang="rust"],
+html[data-language="rust"] [data-lang="php"] {
+    display: none !important;
+}
+
+html:not([data-language="rust"]) .lang-tab[data-language-language-param="php"],
+html[data-language="rust"] .lang-tab[data-language-language-param="rust"] {
+    background-color: var(--color-code-bg);
+    color: var(--color-code-ink);
+}
