@@ -10,6 +10,7 @@
 /* Docs are copied in at build time and are git-ignored, so auto-detection skips them. */
 @source '../../_docs';
 @source '../../_v1';
+@source '../../_rust';
 
 @theme {
   --font-sans:
