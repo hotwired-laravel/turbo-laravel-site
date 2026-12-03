@@ -315,7 +315,7 @@
 
         {{-- No starter kit for Laravel Rust yet. --}}
         <div data-lang="rust" class="contents">
-          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon</span>
+          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon to Rust</span>
           <p class="text-[17px] leading-7 text-ink-muted">A starter kit for Laravel Rust apps is on its way. Until then, add Turbo Laravel to your app with the installation guide.</p>
           <a href="{{ $page->rust_docs_index }}" class="{{ $btnPrimary }} mt-1 min-h-11 px-5 py-2.5 text-[15px]">Read the installation guide {!! $arrowRight !!}</a>
         </div>
@@ -347,7 +347,7 @@
 
         {{-- The Bootcamp is written for the PHP package. --}}
         <div data-lang="rust" class="contents">
-          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon</span>
+          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon to Rust</span>
           <p class="text-lg leading-[30px] text-night-muted">A Bootcamp for Laravel Rust apps is on its way. Until then, add Turbo Laravel to your app with the installation guide.</p>
           <a href="{{ $page->rust_docs_index }}" class="mt-1.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-wire px-6 py-3 text-base font-semibold text-ink hover:brightness-[.94] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Read the installation guide {!! $arrowRight !!}</a>
         </div>
@@ -370,7 +370,7 @@
   <section class="mx-auto flex max-w-[1248px] flex-col gap-10 px-6 py-28">
     <div class="flex flex-col gap-4">
       <h2 class="{{ $displayH2 }}">Pairs well with.</h2>
-      <p class="max-w-[36em] text-lg leading-[30px] text-ink-muted">Turbo Laravel is one piece of the Hotwired Laravel stack. Add the rest as you need it.</p>
+      <p class="max-w-[36em] text-lg leading-[30px] text-ink-muted">Turbo Laravel is one piece of the Hotwired Laravel stack. <span data-lang="php">Add the rest as you need it.</span><span data-lang="rust">The rest is coming to Laravel Rust, too.</span></p>
     </div>
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
@@ -382,7 +382,9 @@
       ] as [$title, $description, $href, $illustration, $bg])
         <a href="{{ $href }}" class="{{ $tile }} relative flex flex-col justify-between gap-5 rounded-2xl border border-line bg-paper-raised px-4 pt-4 pb-5 text-ink">
           <span class="absolute top-5 right-[18px] flex text-ink-subtle">{!! $arrowUpRight(22) !!}</span>
-          <span class="inline-flex items-center gap-2 self-start rounded-full bg-ink px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-white">{!! $github !!}Source</span>
+          <span data-lang="php" class="inline-flex items-center gap-2 self-start rounded-full bg-ink px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-white">{!! $github !!}Source</span>
+          {{-- None of these packages is ported to Rust yet. --}}
+          <span data-lang="rust" class="inline-flex items-center self-start rounded-full bg-ember-soft px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon to Rust</span>
           <span aria-hidden="true" class="{{ $bg }} block overflow-hidden rounded-[10px]">
             @include('_layouts.partials.home.illustrations.' . $illustration)
           </span>
