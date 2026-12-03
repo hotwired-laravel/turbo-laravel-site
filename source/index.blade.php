@@ -123,7 +123,7 @@
 
     <div class="mt-2 flex max-w-full flex-wrap justify-center gap-3">
       @foreach ($installCommands as $language => $command)
-        <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+        <div data-lang="{{ $language }}" data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
           <span class="shrink-0 text-xs font-medium text-code-muted">{{ $languages[$language] }}</span>
           <span class="text-wire" aria-hidden="true">$</span>
           <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">{{ $command }}</span>
