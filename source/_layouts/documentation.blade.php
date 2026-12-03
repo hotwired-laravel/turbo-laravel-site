@@ -7,6 +7,7 @@
       'label' => 'Docs',
       'home' => $page->current_docs_index,
       'nav' => 'Documentation',
+      'language' => 'PHP',
       'edit' => 'https://github.com/hotwired-laravel/turbo-laravel/edit/2.x/docs/',
     ],
     'v1' => [
@@ -14,6 +15,7 @@
       'label' => 'Docs',
       'home' => $page->v1_docs_index,
       'nav' => 'Documentation',
+      'language' => 'PHP',
       'edit' => 'https://github.com/hotwired-laravel/turbo-laravel/edit/1.x/docs/',
     ],
     'rust' => [
@@ -21,6 +23,8 @@
       'label' => 'Docs',
       'home' => $page->rust_docs_index,
       'nav' => 'Documentation',
+      'language' => 'Rust',
+      'badge' => 'beta',
       'edit' => 'https://github.com/hotwired-laravel/turbo-laravel-rust/edit/0.x/docs/',
     ],
     'bootcamp' => [
@@ -64,12 +68,12 @@
       <svg class="shrink-0 transition [[open]>summary>&]:rotate-180" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
     </summary>
     <nav aria-label="{{ $config['nav'] }}" class="doc-side border-t border-line px-2 pt-4 pb-3">
-      @include('_layouts.partials.docs.menu', ['menu' => $config['menu'], 'path' => $path])
+      @include('_layouts.partials.docs.menu', ['menu' => $config['menu'], 'path' => $path, 'language' => $config['language'] ?? null, 'badge' => $config['badge'] ?? null])
     </nav>
   </details>
 
   <nav aria-label="{{ $config['nav'] }}" class="doc-side sticky top-6 hidden max-h-[calc(100vh-3rem)] max-w-[232px] min-w-0 flex-[1_1_220px] overflow-y-auto lg:block">
-    @include('_layouts.partials.docs.menu', ['menu' => $config['menu'], 'path' => $path])
+    @include('_layouts.partials.docs.menu', ['menu' => $config['menu'], 'path' => $path, 'language' => $config['language'] ?? null, 'badge' => $config['badge'] ?? null])
   </nav>
 
   {{-- Article --}}
