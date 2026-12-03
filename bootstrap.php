@@ -28,7 +28,8 @@ $container['markdownParser']->code_block_content_func = function ($code, $langua
             '@{{' => '{{',
             '@{!!' => '{!!',
         ]),
-        language: $language,
+        // MiniJinja templates read close enough to Twig for highlighting. The label still says jinja.
+        language: $language === 'jinja' ? 'twig' : $language,
     ), [
         '<?php' => "<{{'?php'}}",
         '@' => "{{'@'}}",

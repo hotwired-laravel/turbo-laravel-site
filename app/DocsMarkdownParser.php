@@ -10,11 +10,26 @@ use TightenCo\Jigsaw\Parsers\JigsawMarkdownParser;
  */
 class DocsMarkdownParser extends JigsawMarkdownParser
 {
+    /**
+     * Drops rustdoc attributes from fence info strings (```rust,no_run becomes ```rust):
+     * the parser doesn't accept the comma, so those blocks would not be read as code.
+     */
+    public function transform(string $text): string
+    {
+        $text = preg_replace('/^([ ]{0,3}(?:`{3,}|~{3,})[ ]*)([-_a-zA-Z0-9]+),[-_,a-zA-Z0-9]*[ ]*$/m', '$1$2', $text);
+
+        return parent::transform($text);
+    }
+
     protected function _doFencedCodeBlocks_callback($matches)
     {
         $language = ltrim($matches[2], '.');
         $attrs = $matches[3];
         $codeblock = rtrim($matches[4], "\n");
+
+        if ($language === 'rust') {
+            $codeblock = $this->withoutHiddenRustLines($codeblock);
+        }
 
         $codeblock = $this->code_block_content_func
             ? call_user_func($this->code_block_content_func, $codeblock, $language)
@@ -40,5 +55,24 @@ class DocsMarkdownParser extends JigsawMarkdownParser
 HTML;
 
         return "\n\n".$this->hashBlock($html)."\n\n";
+    }
+
+    /**
+     * Removes the lines rustdoc hides (`# ` or a lone `#`), which only exist to make
+     * doctests compile, and unescapes `##` to `#`, as rustdoc does.
+     */
+    protected function withoutHiddenRustLines(string $code): string
+    {
+        $lines = [];
+
+        foreach (explode("\n", $code) as $line) {
+            if (preg_match('/^\s*#(?: |$)/', $line)) {
+                continue;
+            }
+
+            $lines[] = preg_replace('/^(\s*)##/', '$1#', $line);
+        }
+
+        return implode("\n", $lines);
     }
 }
