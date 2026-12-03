@@ -1,0 +1,10 @@
+{# chirps/show.html #}
+<turbo-frame id="{{ dom_id(chirp) }}">
+    <p>{{ chirp.content }}</p>
+    <a href="{{ route("chirps::edit", chirp) }}">Edit</a>
+</turbo-frame>
+
+{# chirps/edit.html #}
+<turbo-frame id="{{ dom_id(chirp) }}">
+    <form action="{{ route("chirps::update", chirp) }}">...</form>
+</turbo-frame>

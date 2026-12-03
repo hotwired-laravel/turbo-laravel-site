@@ -13,6 +13,9 @@
   $github = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 3.3 5.6 3.6 5.6 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>';
   $copyIcons = '<svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>';
 
+  // The homepage samples switch between the ports. See language_controller.js.
+  $languages = ['php' => 'PHP', 'rust' => 'Rust'];
+
   $features = [
     [
       'title' => 'Decompose screens with Turbo Frames.',
@@ -21,6 +24,7 @@
       'snippet' => 'frames',
       'accent' => 'wire',
       'filename' => null,
+      'tabs' => ['php' => 'Blade', 'rust' => 'MiniJinja'],
     ],
     [
       'title' => 'Come alive with Turbo Streams.',
@@ -29,6 +33,7 @@
       'snippet' => 'streams',
       'accent' => 'ember',
       'filename' => null,
+      'tabs' => $languages,
     ],
     [
       'title' => 'Go native with iOS & Android.',
@@ -36,7 +41,8 @@
       'href' => '/docs/hotwire-native',
       'snippet' => 'native',
       'accent' => 'wire',
-      'filename' => 'app/Http/Controllers/ChirpsController.php',
+      'filename' => ['php' => 'app/Http/Controllers/ChirpsController.php', 'rust' => 'src/handlers/chirps.rs'],
+      'tabs' => $languages,
     ],
     [
       'title' => 'Everything is testable.',
@@ -44,17 +50,30 @@
       'href' => '/docs/testing',
       'snippet' => 'tests',
       'accent' => 'ember',
-      'filename' => 'tests/Feature/CreatesChirpsTest.php',
+      'filename' => ['php' => 'tests/Feature/CreatesChirpsTest.php', 'rust' => 'tests/chirps.rs'],
+      'tabs' => $languages,
     ],
   ];
 
   $skills = [
-    ['developing-with-turbo-basics', 'dom_id, turbo_stream() and the x-turbo Blade components.', 'text-syntax-keyword'],
-    ['developing-with-turbo-drive', 'SPA-like navigation, morphing and cache control.', 'text-syntax-keyword'],
-    ['developing-with-turbo-frames', 'Scoped navigation, frame targeting and lazy loading.', 'text-syntax-keyword'],
-    ['developing-with-turbo-streams', 'Partial page updates and real-time broadcasting.', 'text-syntax-keyword'],
-    ['developing-with-turbo-tests', 'Testing Turbo and Hotwire Native behavior in Pest or PHPUnit.', 'text-syntax-variable'],
+    'php' => [
+      ['developing-with-turbo-basics', 'dom_id, turbo_stream() and the x-turbo Blade components.', 'text-syntax-keyword'],
+      ['developing-with-turbo-drive', 'SPA-like navigation, morphing and cache control.', 'text-syntax-keyword'],
+      ['developing-with-turbo-frames', 'Scoped navigation, frame targeting and lazy loading.', 'text-syntax-keyword'],
+      ['developing-with-turbo-streams', 'Partial page updates and real-time broadcasting.', 'text-syntax-keyword'],
+      ['developing-with-turbo-tests', 'Testing Turbo and Hotwire Native behavior in Pest or PHPUnit.', 'text-syntax-variable'],
+    ],
+    'rust' => [
+      ['turbo-basics', 'dom_id, the frame macro and the Native extractor.', 'text-syntax-keyword'],
+      ['turbo-drive', 'SPA-like navigation, morphing and cache control.', 'text-syntax-keyword'],
+      ['turbo-frames', 'Scoped navigation, frame targeting and lazy loading.', 'text-syntax-keyword'],
+      ['turbo-streams', 'Partial page updates after form submissions.', 'text-syntax-keyword'],
+      ['turbo-broadcasting', 'Real-time streams from #[turbo::broadcasts] models.', 'text-syntax-keyword'],
+      ['turbo-testing', 'Testing Turbo and Hotwire Native behavior with the test client.', 'text-syntax-variable'],
+    ],
   ];
+
+  $skillsPath = ['php' => 'resources/boost/skills', 'rust' => '.agents/skills'];
 
   $starterKit = [
     ['Turbo', 'Frames, Streams and Hotreload for development.', 'https://turbo.hotwired.dev', 'bg-wire-soft'],
@@ -76,7 +95,12 @@
 @endphp
 
 @section('body')
-<main>
+{{-- Picks the saved language before the first paint, so Rust readers don't see PHP flash by. --}}
+<script>
+  try { document.documentElement.dataset.language = localStorage.getItem("turbo-laravel:language") === "rust" ? "rust" : "php" } catch {}
+</script>
+
+<main data-controller="language">
   {{-- Hero --}}
   <section class="mx-auto flex max-w-[1248px] flex-col items-center gap-7 px-6 pt-24 pb-[88px] text-center">
     <h1 class="max-w-[15ch] font-display text-[clamp(44px,7vw,80px)] leading-none font-extrabold tracking-[-0.035em]">
@@ -94,7 +118,7 @@
 
     <div data-controller="clipboard" class="group mt-2 flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
       <span class="text-wire" aria-hidden="true">$</span>
-      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">composer require hotwired-laravel/turbo-laravel</span>
+      <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap"><span data-lang="php">composer require hotwired-laravel/turbo-laravel</span><span data-lang="rust">cargo add turbo-laravel</span></span>
       <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">{!! $copyIcons !!}</button>
     </div>
   </section>
@@ -202,8 +226,10 @@
         </div>
 
         <div class="min-w-0 flex-[1.4_1_480px] pr-2 pb-2">
-          <x-code-panel :accent="$feature['accent']" :filename="$feature['filename']">
-            {!! $page->snippets[$feature['snippet']] !!}
+          <x-code-panel :accent="$feature['accent']" :filename="$feature['filename']" :tabs="$feature['tabs']">
+            @foreach ($languages as $language => $label)
+              <div data-lang="{{ $language }}">{!! $page->snippets[$feature['snippet']][$language] !!}</div>
+            @endforeach
           </x-code-panel>
         </div>
       </section>
@@ -235,15 +261,17 @@
         </div>
 
         <div class="min-w-0 flex-[1.3_1_460px] pr-2 pb-2">
-          <x-code-panel filename="resources/boost/skills">
-            <ul class="py-3 font-code">
-              @foreach ($skills as [$name, $description, $color])
-                <li @class(['flex flex-col gap-0.5 px-6 py-3', 'border-t border-code-chrome' => ! $loop->first])>
-                  <span class="text-sm leading-[22px] {{ $color }}">{{ $name }}</span>
-                  <span class="font-body text-sm leading-[22px] text-code-muted">{{ $description }}</span>
-                </li>
-              @endforeach
-            </ul>
+          <x-code-panel :filename="$skillsPath" :tabs="$languages">
+            @foreach ($skills as $language => $languageSkills)
+              <ul data-lang="{{ $language }}" class="py-3 font-code">
+                @foreach ($languageSkills as [$name, $description, $color])
+                  <li @class(['flex flex-col gap-0.5 px-6 py-3', 'border-t border-code-chrome' => ! $loop->first])>
+                    <span class="text-sm leading-[22px] {{ $color }}">{{ $name }}</span>
+                    <span class="font-body text-sm leading-[22px] text-code-muted">{{ $description }}</span>
+                  </li>
+                @endforeach
+              </ul>
+            @endforeach
           </x-code-panel>
         </div>
       </div>

@@ -41,18 +41,15 @@ return [
 
     'selected' => fn ($page, $section) => str_contains($page->getPath(), $section),
 
-    'snippets' => [
-        'frames' => <<<HTML
-    <pre class="overflow-x-auto"><code class="language-blade">{$highlighter->parse(file_get_contents(__DIR__ . '/source/_snippets/frames.txt'), 'blade')}</code></pre>
-    HTML,
-        'streams' => <<<HTML
-    <pre class="overflow-x-auto"><code class="language-php">{$highlighter->parse(file_get_contents(__DIR__ . '/source/_snippets/streams.txt'), 'php')}</code></pre>
-    HTML,
-        'native' => <<<HTML
-    <pre class="overflow-x-auto"><code class="language-php">{$highlighter->parse(file_get_contents(__DIR__ . '/source/_snippets/native.txt'), 'php')}</code></pre>
-    HTML,
-        'tests' => <<<HTML
-    <pre class="overflow-x-auto"><code class="language-php">{$highlighter->parse(file_get_contents(__DIR__ . '/source/_snippets/tests.txt'), 'php')}</code></pre>
-    HTML,
-    ],
+    // Homepage code samples, in both ports: [php, rust] => [file in source/_snippets, highlighter language].
+    'snippets' => array_map(fn ($languages) => array_map(fn ($snippet) => sprintf(
+        '<pre class="overflow-x-auto"><code class="language-%s">%s</code></pre>',
+        $snippet[1],
+        $highlighter->parse(file_get_contents(__DIR__.'/source/_snippets/'.$snippet[0]), $snippet[1]),
+    ), $languages), [
+        'frames' => ['php' => ['frames.blade.txt', 'blade'], 'rust' => ['frames.jinja.txt', 'twig']],
+        'streams' => ['php' => ['streams.php.txt', 'php'], 'rust' => ['streams.rust.txt', 'rust']],
+        'native' => ['php' => ['native.php.txt', 'php'], 'rust' => ['native.rust.txt', 'rust']],
+        'tests' => ['php' => ['tests.php.txt', 'php'], 'rust' => ['tests.rust.txt', 'rust']],
+    ]),
 ];

@@ -1,0 +1,13 @@
+#[laravel::test]
+async fn creates_chirps(app: Application) {
+    app.post("/chirps")
+        .turbo()
+        .form([("content", "Test Chirp")])
+        .await
+        .assert_turbo_stream()
+        .count(1)
+        .has(|stream| stream
+            .target("chirps")
+            .action("prepend")
+            .see("Test Chirp"));
+}

@@ -22,7 +22,7 @@ composer dev  # Jigsaw + Vite with live reload at http://localhost:8000
 
 | What | Where |
 | --- | --- |
-| Homepage | `source/index.blade.php` (code samples in `source/_snippets/`) |
+| Homepage | `source/index.blade.php` (code samples in `source/_snippets/`, a PHP and a Rust file each) |
 | Bootcamp chapters | `source/_bootcamp/*.md`, sidebar in `bootcamp.php` |
 | 2.x docs | `docs/` on the `2.x` branch of [hotwired-laravel/turbo-laravel](https://github.com/hotwired-laravel/turbo-laravel), sidebar in `navigation.php` |
 | 1.x docs | `docs/` on the `1.x` branch of the same repository, sidebar in `v1-navigation.php` |

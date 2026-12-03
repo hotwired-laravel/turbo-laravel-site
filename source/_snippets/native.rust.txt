@@ -1,0 +1,12 @@
+use turbo::Native;
+
+pub async fn store(
+    native: Native,
+    Valid(form): Valid<StoreChirp>,
+) -> laravel::Result<Redirect> {
+    create!(Chirp { content: form.content }).await?;
+
+    Ok(native
+        .recede_or(redirect!(chirps::index))
+        .with("notice", "Chirp created."))
+}

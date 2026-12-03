@@ -1,0 +1,14 @@
+#[turbo::broadcasts(to = Post, manual)]
+#[model]
+pub struct Comment {
+    pub id: i64,
+    pub post_id: i64,
+    pub body: String,
+}
+
+// And then...
+let comment = create!(Comment { post_id: post.id, body: form.body }).await?;
+
+comment.broadcast_prepend()
+    .to_others()
+    .await?;
