@@ -300,16 +300,25 @@
     <div class="flex flex-wrap items-center gap-x-16 gap-y-10 rounded-2xl border border-line bg-paper-raised p-[clamp(28px,5vw,56px)]">
       <div class="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-4">
         <h2 class="font-display text-[40px] leading-[44px] font-bold tracking-[-0.03em]">Start a new app, already Hotwired.</h2>
-        <p class="text-[17px] leading-7 text-ink-muted">A community-built starter kit with authentication, Turbo Laravel, Stimulus, Tailwind CSS and daisyUI components wired together. A #nobuild frontend out of the box, ready for Hotwire Native and for your coding agent. No Node.js required.</p>
+        <div data-lang="php" class="contents">
+          <p class="text-[17px] leading-7 text-ink-muted">A community-built starter kit with authentication, Turbo Laravel, Stimulus, Tailwind CSS and daisyUI components wired together. A #nobuild frontend out of the box, ready for Hotwire Native and for your coding agent. No Node.js required.</p>
 
-        <div data-controller="clipboard" class="group flex w-full items-start gap-3 rounded-[10px] bg-code-bg py-3 pr-3 pl-[18px] font-code text-sm leading-[22px] text-code-ink">
-          <span class="pt-[7px] text-syntax-variable" aria-hidden="true">$</span>
-          <code data-clipboard-target="source" class="min-w-0 flex-1 pt-[7px] wrap-anywhere whitespace-pre-wrap">laravel new my-app --pest --no-node \
+          <div data-controller="clipboard" class="group flex w-full items-start gap-3 rounded-[10px] bg-code-bg py-3 pr-3 pl-[18px] font-code text-sm leading-[22px] text-code-ink">
+            <span class="pt-[7px] text-syntax-variable" aria-hidden="true">$</span>
+            <code data-clipboard-target="source" class="min-w-0 flex-1 pt-[7px] wrap-anywhere whitespace-pre-wrap">laravel new my-app --pest --no-node \
     --using=hotwired-laravel/hotwire-starter-kit</code>
-          <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">{!! $copyIcons !!}</button>
+            <button type="button" data-action="clipboard#copy" aria-label="Copy install command" class="inline-flex size-9 flex-none cursor-pointer items-center justify-center rounded-lg bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">{!! $copyIcons !!}</button>
+          </div>
+
+          <a href="https://github.com/hotwired-laravel/hotwire-starter-kit" class="{{ $btnPrimary }} mt-1 min-h-11 px-5 py-2.5 text-[15px]">Explore the starter kit {!! $arrowRight !!}</a>
         </div>
 
-        <a href="https://github.com/hotwired-laravel/hotwire-starter-kit" class="{{ $btnPrimary }} mt-1 min-h-11 px-5 py-2.5 text-[15px]">Explore the starter kit {!! $arrowRight !!}</a>
+        {{-- No starter kit for Laravel Rust yet. --}}
+        <div data-lang="rust" class="contents">
+          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon</span>
+          <p class="text-[17px] leading-7 text-ink-muted">A starter kit for Laravel Rust apps is on its way. Until then, add Turbo Laravel to your app with the installation guide.</p>
+          <a href="{{ $page->rust_docs_index }}" class="{{ $btnPrimary }} mt-1 min-h-11 px-5 py-2.5 text-[15px]">Read the installation guide {!! $arrowRight !!}</a>
+        </div>
       </div>
 
       <ul class="grid min-w-0 flex-[1_1_340px] grid-cols-2 gap-3">
