@@ -34,7 +34,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+                <link rel="stylesheet" href="/assets/build/assets/main-BYpxI2W9.css">
         <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
@@ -279,6 +279,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">append</span>
     <span class="hl-operator">.</span><span class="hl-keyword">await</span><span class="hl-operator">?</span><span class="hl-operator">;</span></code></pre>
 </div>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -329,6 +330,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">append</span>
 </tr>
 </tbody>
 </table>
+</div>
 
 <h2 id="broadcasting-turbo-streams-to-other-users-only">Broadcasting Turbo Streams to Other Users Only</h2>
 
@@ -397,6 +399,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">refresh</span
 <span class="hl-operator">}</span></code></pre>
 </div>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -423,6 +426,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">refresh</span
 </tr>
 </tbody>
 </table>
+</div>
 
 <p><code>to = Post</code> broadcasts on the post's channel, <code>posts.{post_id}</code>, so the post's page hears about its comments with <code>turbo_stream_from(post)</code>. Without <code>to</code>, a model broadcasts on its own channel. The partial gets the model as <code>comment</code>, its morph name, and since queued listeners reload the model, the broadcast shows the latest row.</p>
 
@@ -430,6 +434,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">refresh</span
 
 <h3 id="options">Options</h3>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -472,6 +477,7 @@ stream<span class="hl-operator">::</span><span class="hl-property">refresh</span
 </tr>
 </tbody>
 </table>
+</div>
 
 <p>For example, a board that shows its newest notes first, to anyone:</p>
 

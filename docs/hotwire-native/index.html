@@ -34,7 +34,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+                <link rel="stylesheet" href="/assets/build/assets/main-BYpxI2W9.css">
         <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
@@ -248,6 +248,7 @@
 
 <p>For instance, if a form submission request came from a Hotwire Native client, the form was probably rendered on a native modal, which is not part of the screen stack, so we can tell Turbo to <code>refresh</code> the current screen on the stack instead. There are 3 signals we can send to the Hotwire Native client:</p>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -274,6 +275,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 
 <p>Sending these signals is a matter of detecting if the request came from a Hotwire Native client and, if so, redirecting the user to one of these signal URLs instead. The Hotwire Native client should detect that the redirect points to one of these special routes and trigger the desired behavior.</p>
 

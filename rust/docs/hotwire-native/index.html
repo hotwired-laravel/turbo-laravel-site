@@ -34,7 +34,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-CnHxKe6w.css">
+                <link rel="stylesheet" href="/assets/build/assets/main-BYpxI2W9.css">
         <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
@@ -227,6 +227,7 @@
 
 <p>For instance, if a form submission came from a Hotwire Native client, the form was probably rendered on a native modal, which is not part of the screen stack, so we can tell Turbo to <code>refresh</code> the current screen on the stack instead. There are 3 signals we can send to the Hotwire Native client:</p>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -253,6 +254,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 
 <p>Take a <code>Native</code> argument in your handler, and pass its methods the redirect browsers should get:</p>
 
@@ -274,6 +276,7 @@
 
 <p>When the request comes from a Hotwire Native client, this redirects to <code>/recede_historical_location</code>. Otherwise, it redirects to the tray's page.</p>
 
+<div class="doc-table">
 <table>
 <thead>
 <tr>
@@ -305,6 +308,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 
 <p>The native redirect keeps the given redirect's query string, so a redirect to <code>/trays/1?status=created</code> becomes <code>/recede_historical_location?status=created</code>. In the Hotwire Native client, you may intercept these redirects, read the query string and show a native toast. Messages flashed with <code>with</code> go to the session either way, for the next page the app or the browser renders.</p>
 
