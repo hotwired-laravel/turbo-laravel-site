@@ -126,10 +126,9 @@
   {{-- Your typical Laravel app --}}
   <section class="border-y border-line bg-paper-sunken">
     <div class="mx-auto max-w-[1248px] px-6 pt-[88px] pb-16">
-      <div class="flex max-w-[760px] flex-col items-start gap-4">
+      <div class="flex max-w-[760px] flex-col gap-4">
         <h2 class="{{ $displayH2 }}">Your typical Laravel app.</h2>
         <p class="text-lg leading-[30px] text-ink-muted">Hotwire was built for full-stack web frameworks like Laravel and Rails. Modern web applications don't have to be built as stateful components. Keep writing regular <a class="{{ $inlink }}" href="https://youtu.be/MF0jFKvS4SI?si=1wGv8BYVd8v8IdA2">Cruddy applications</a>, with <span data-lang="php">controllers and Blade views</span><span data-lang="rust">handlers and MiniJinja templates</span>, and progressively enhance the <em>fidelity</em> of your UI with Turbo Frames, Turbo Streams, or a sprinkle of JavaScript.</p>
-        <x-language-tabs class="rounded-[10px] bg-code-chrome p-1 font-code text-[12.5px] leading-4 font-medium" />
       </div>
     </div>
 
