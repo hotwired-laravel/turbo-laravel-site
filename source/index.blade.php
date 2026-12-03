@@ -340,8 +340,17 @@
     <div class="mx-auto flex max-w-[1248px] flex-wrap items-start gap-x-[72px] gap-y-12 px-6 py-24">
       <div class="flex min-w-0 flex-[1_1_360px] flex-col items-start gap-[18px]">
         <h2 class="{{ $displayH2 }}">The Bootcamp.</h2>
-        <p class="text-lg leading-[30px] text-night-muted">Inspired by the official Laravel Bootcamp: a hands-on introduction to Hotwire and Turbo Laravel. You'll build a web application from scratch, then the hybrid native app for it.</p>
-        <a href="{{ $page->bootcamp_index }}" class="mt-1.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-wire px-6 py-3 text-base font-semibold text-ink hover:brightness-[.94] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Start learning {!! $arrowRight !!}</a>
+        <div data-lang="php" class="contents">
+          <p class="text-lg leading-[30px] text-night-muted">Inspired by the official Laravel Bootcamp: a hands-on introduction to Hotwire and Turbo Laravel. You'll build a web application from scratch, then the hybrid native app for it.</p>
+          <a href="{{ $page->bootcamp_index }}" class="mt-1.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-wire px-6 py-3 text-base font-semibold text-ink hover:brightness-[.94] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Start learning {!! $arrowRight !!}</a>
+        </div>
+
+        {{-- The Bootcamp is written for the PHP package. --}}
+        <div data-lang="rust" class="contents">
+          <span class="rounded-full bg-ember-soft px-3 py-1 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon</span>
+          <p class="text-lg leading-[30px] text-night-muted">A Bootcamp for Laravel Rust apps is on its way. Until then, add Turbo Laravel to your app with the installation guide.</p>
+          <a href="{{ $page->rust_docs_index }}" class="mt-1.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-wire px-6 py-3 text-base font-semibold text-ink hover:brightness-[.94] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword">Read the installation guide {!! $arrowRight !!}</a>
+        </div>
       </div>
 
       <ol class="grid min-w-0 flex-[1.2_1_420px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
