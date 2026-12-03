@@ -58,6 +58,17 @@ HTML;
     }
 
     /**
+     * Wraps tables in a container that scrolls sideways, so a wide table (long code in
+     * its cells doesn't wrap) stays inside the article instead of running under the outline.
+     */
+    protected function _doTable_callback($matches)
+    {
+        $table = trim($this->unhash(parent::_doTable_callback($matches)));
+
+        return $this->hashBlock("<div class=\"doc-table\">\n{$table}\n</div>")."\n";
+    }
+
+    /**
      * Removes the lines rustdoc hides (`# ` or a lone `#`), which only exist to make
      * doctests compile, and unescapes `##` to `#`, as rustdoc does.
      */
