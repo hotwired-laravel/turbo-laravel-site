@@ -126,9 +126,10 @@
   {{-- Your typical Laravel app --}}
   <section class="border-y border-line bg-paper-sunken">
     <div class="mx-auto max-w-[1248px] px-6 pt-[88px] pb-16">
-      <div class="flex max-w-[760px] flex-col gap-4">
+      <div class="flex max-w-[760px] flex-col items-start gap-4">
         <h2 class="{{ $displayH2 }}">Your typical Laravel app.</h2>
-        <p class="text-lg leading-[30px] text-ink-muted">Hotwire was built for full-stack web frameworks like Laravel and Rails. Modern web applications don't have to be built as stateful components. Keep writing regular <a class="{{ $inlink }}" href="https://youtu.be/MF0jFKvS4SI?si=1wGv8BYVd8v8IdA2">Cruddy applications</a>, with controllers and Blade views, and progressively enhance the <em>fidelity</em> of your UI with Turbo Frames, Turbo Streams, or a sprinkle of JavaScript.</p>
+        <p class="text-lg leading-[30px] text-ink-muted">Hotwire was built for full-stack web frameworks like Laravel and Rails. Modern web applications don't have to be built as stateful components. Keep writing regular <a class="{{ $inlink }}" href="https://youtu.be/MF0jFKvS4SI?si=1wGv8BYVd8v8IdA2">Cruddy applications</a>, with <span data-lang="php">controllers and Blade views</span><span data-lang="rust">handlers and MiniJinja templates</span>, and progressively enhance the <em>fidelity</em> of your UI with Turbo Frames, Turbo Streams, or a sprinkle of JavaScript.</p>
+        <x-language-tabs class="rounded-[10px] bg-code-chrome p-1 font-code text-[12.5px] leading-4 font-medium" />
       </div>
     </div>
 
@@ -139,20 +140,27 @@
             <svg viewBox="0 0 320 184" width="100%" class="block" font-family="'JetBrains Mono', monospace">
               <rect x="17" y="17" width="296" height="156" rx="10" fill="#5cd8e5"></rect>
               <rect x="12" y="12" width="296" height="156" rx="10" fill="#ffffff" stroke="#0f1a2a" stroke-width="1.5"></rect>
-              <text x="24" y="30" font-size="9.5" fill="#4b5768">ChirpController.php</text>
+              <text x="24" y="30" font-size="9.5" fill="#4b5768"><tspan data-lang="php">ChirpController.php</tspan><tspan data-lang="rust">src/handlers/chirps.rs</tspan></text>
               <path d="M12.75 40H307.25" stroke="#e4ddd0" stroke-width="1"></path>
               <rect x="18" y="107" width="284" height="19" rx="4" fill="#dcf5f7"></rect>
-              <g font-size="10.5" fill="#0f1a2a">
+              <g data-lang="php" font-size="10.5" fill="#0f1a2a">
                 <text x="24" y="60"><tspan fill="#0a6b78">public function </tspan>store(<tspan fill="#857b6a">Request </tspan>$request)</text>
                 <text x="24" y="80">{</text>
                 <text x="24" y="100">    Chirp::create($request-&gt;validated());</text>
                 <text x="24" y="120">    <tspan fill="#c42416" font-weight="500">return </tspan>to_route(<tspan fill="#a8431a">'chirps.index'</tspan>);</text>
                 <text x="24" y="140">}</text>
               </g>
+              <g data-lang="rust" font-size="10.5" fill="#0f1a2a">
+                <text x="24" y="60"><tspan fill="#0a6b78">async fn </tspan>store(Valid(form): <tspan fill="#857b6a">Valid&lt;Form&gt;</tspan>) {</text>
+                <text x="24" y="80">    create!(Chirp { body: form.body })</text>
+                <text x="24" y="100">        .await?;</text>
+                <text x="24" y="120">    Ok(<tspan fill="#c42416" font-weight="500">redirect!</tspan>(chirps::index))</text>
+                <text x="24" y="140">}</text>
+              </g>
             </svg>
           </div>
-          <h3 class="font-display text-[26px] leading-8 font-bold tracking-[-0.02em]">Write a regular controller</h3>
-          <p class="text-[15px] leading-6 text-ink-muted">Routes, form requests, Eloquent, redirects. Nothing new to learn on the server.</p>
+          <h3 class="font-display text-[26px] leading-8 font-bold tracking-[-0.02em]">Write a regular <span data-lang="php">controller</span><span data-lang="rust">handler</span></h3>
+          <p class="text-[15px] leading-6 text-ink-muted"><span data-lang="php">Routes, form requests, Eloquent, redirects.</span><span data-lang="rust">Routes, validated input, models, redirects.</span> Nothing new to learn on the server.</p>
         </li>
 
         <li class="flex flex-col gap-2 bg-paper-raised px-6 pt-9 pb-10">
@@ -160,13 +168,13 @@
             <svg viewBox="0 0 320 184" width="100%" class="block" font-family="'JetBrains Mono', monospace">
               <rect x="17" y="17" width="296" height="156" rx="10" fill="#5cd8e5"></rect>
               <rect x="12" y="12" width="296" height="156" rx="10" fill="#ffffff" stroke="#0f1a2a" stroke-width="1.5"></rect>
-              <text x="24" y="30" font-size="9.5" fill="#4b5768">chirps/index.blade.php</text>
+              <text x="24" y="30" font-size="9.5" fill="#4b5768"><tspan data-lang="php">chirps/index.blade.php</tspan><tspan data-lang="rust">chirps/index.html</tspan></text>
               <path d="M12.75 40H307.25" stroke="#e4ddd0" stroke-width="1"></path>
               <rect x="28" y="50" width="96" height="9" rx="3" fill="#0f1a2a"></rect>
               <rect x="28" y="65" width="164" height="6" rx="3" fill="#e4ddd0"></rect>
               <rect x="24" y="84" width="272" height="72" rx="8" fill="#effafb" stroke="#0a6b78" stroke-width="1.5" stroke-dasharray="5 4"></rect>
               <rect x="36" y="77" width="104" height="15" rx="7.5" fill="#0a6b78"></rect>
-              <text x="44" y="87.5" font-size="9" fill="#ffffff">&lt;x-turbo::frame&gt;</text>
+              <text x="44" y="87.5" font-size="9" fill="#ffffff"><tspan data-lang="php">&lt;x-turbo::frame&gt;</tspan><tspan data-lang="rust">{% call frame %}</tspan></text>
               <circle cx="44" cy="108" r="7" fill="#f3eee4" stroke="#857b6a" stroke-width="1.25"></circle>
               <rect x="58" y="102" width="118" height="5" rx="2.5" fill="#4b5768"></rect>
               <rect x="58" y="111" width="184" height="5" rx="2.5" fill="#d3e7ea"></rect>
@@ -175,7 +183,7 @@
               <rect x="58" y="139" width="168" height="5" rx="2.5" fill="#d3e7ea"></rect>
             </svg>
           </div>
-          <h3 class="font-display text-[26px] leading-8 font-bold tracking-[-0.02em]">Return Blade HTML</h3>
+          <h3 class="font-display text-[26px] leading-8 font-bold tracking-[-0.02em]">Return <span data-lang="php">Blade</span><span data-lang="rust">MiniJinja</span> HTML</h3>
           <p class="text-[15px] leading-6 text-ink-muted">Render the views you already have. Wrap the parts that change in a frame or a stream.</p>
         </li>
 
@@ -201,7 +209,7 @@
                 <rect x="58" y="102" width="104" height="5" rx="2.5" fill="#0a6b78"></rect>
                 <rect x="58" y="111" width="150" height="5" rx="2.5" fill="#9fd9df"></rect>
                 <rect x="42" y="84.5" width="110" height="15" rx="7.5" fill="#0a6b78"></rect>
-                <text x="50" y="95" font-size="9" fill="#ffffff">&lt;x-turbo::stream&gt;</text>
+                <text x="50" y="95" font-size="9" fill="#ffffff"><tspan data-lang="php">&lt;x-turbo::stream&gt;</tspan><tspan data-lang="rust">&lt;turbo-stream&gt;</tspan></text>
               </g>
             </svg>
           </div>
