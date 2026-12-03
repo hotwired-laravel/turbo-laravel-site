@@ -15,7 +15,7 @@ function showResults(results, store, term) {
       resultsHtml += `
       <li>
         <a href="${item.url}" class="search-result">
-          <span class="search-result-title">${item.title}</span>
+          <span class="search-result-title">${item.port ? `<span class="search-result-port" data-port="${item.port}">${item.port}</span>` : ""}${item.title}</span>
           <span class="search-result-excerpt">${item.content.replace("&quot;", "").substring(0, 250)}&hellip;</span>
         </a>
       </li>

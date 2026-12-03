@@ -315,6 +315,28 @@
     font-weight: 700;
 }
 
+/* Which port a result comes from, on the global search page. */
+.search-result-port {
+    display: inline-block;
+    min-width: 40px;
+    margin-right: 10px;
+    text-align: center;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-family: var(--font-code);
+    font-size: 11px;
+    line-height: 18px;
+    font-weight: 500;
+    vertical-align: 4px;
+    background: var(--color-wire-soft);
+    color: var(--color-wire-strong);
+}
+
+.search-result-port[data-port="rust"] {
+    background: var(--color-ember-soft);
+    color: var(--color-ember-strong);
+}
+
 .search-result-excerpt {
     font-size: 15px;
     line-height: 24px;

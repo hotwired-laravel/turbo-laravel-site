@@ -24,7 +24,7 @@
   [$searchAction, $searchLabel] = match (true) {
     $section === 'bootcamp' => ['/bootcamp/search', 'Search bootcamp'],
     $isV1 => ['/1.x/docs/search', 'Search 1.x docs'],
-    default => ['/docs/search', 'Search the docs'],
+    default => ['/search', 'Search the docs'],
   };
 
   // On small screens the links stack in the menu panel; from lg up they sit in one row.

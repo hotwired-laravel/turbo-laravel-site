@@ -1,19 +1,13 @@
-@extends('_layouts.docs')
-
-@section('content')
-  <h1>Search results for <span id="search-term" class="text-wire-strong"></span></h1>
-
-  <div id="search-results"></div>
-
-  <script>
-  window.store = {
-    @foreach ($docs as $docPage)
-      "{{ Illuminate\Support\Str::slug($docPage->title) }}": {
-        "title": "{{ $docPage->title }}",
-        "content": "{{ json_encode(trim(Illuminate\Support\Str::after(strip_tags($docPage->getContent()), "\n")), JSON_HEX_TAG, 512) }}",
-        "url": "{{ $docPage->getUrl() }}",
-      },
-    @endforeach
-  }
-  </script>
-@endsection
+<!DOCTYPE html>
+<html lang="en-US">
+<meta charset="utf-8">
+<title>Redirecting&hellip;</title>
+<meta name="robots" content="noindex">
+{{-- The docs search moved to /search, which covers both ports. Keeps the query of old links. --}}
+<script>
+  location.replace("/search" + location.search)
+</script>
+<meta http-equiv="refresh" content="0; url=/search">
+<h1>Redirecting&hellip;</h1>
+<a href="/search">Click here if you are not redirected.</a>
+</html>
