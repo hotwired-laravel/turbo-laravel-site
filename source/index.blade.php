@@ -265,7 +265,7 @@
         <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-6">
           <div class="flex flex-col gap-1.5">
             <h3 class="font-display text-[21px] leading-7 font-[650]">Skills your agent can load</h3>
-            <p class="text-base leading-[26px] text-ink-muted">Turbo Laravel ships <a class="{{ $inlink }}" href="https://github.com/laravel/boost">Laravel Boost</a> guidelines and skills, so your agent writes idiomatic Turbo code from the first prompt.</p>
+            <p class="text-base leading-[26px] text-ink-muted">Turbo Laravel ships <span data-lang="php"><a class="{{ $inlink }}" href="https://github.com/laravel/boost">Laravel Boost</a> guidelines and skills</span><span data-lang="rust">AI agent skills</span>, so your agent writes idiomatic Turbo code from the first prompt.</p>
           </div>
           <div class="flex flex-col gap-1.5">
             <h3 class="font-display text-[21px] leading-7 font-[650]">Stimulus and Native, too</h3>
