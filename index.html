@@ -34,7 +34,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-                <link rel="stylesheet" href="/assets/build/assets/main-CID_n89h.css">
+                <link rel="stylesheet" href="/assets/build/assets/main-D9tuN08o.css">
         <script defer type="module" src="/assets/build/assets/main-DvP9JGE1.js"></script>
     </head>
     <body class="min-h-screen bg-paper font-body text-ink antialiased" data-controller="search" data-action="keydown@window->search#focus">
@@ -135,13 +135,13 @@
     </div>
 
     <div class="mt-2 flex max-w-full flex-wrap justify-center gap-3">
-              <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+              <div data-lang="php" data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
           <span class="shrink-0 text-xs font-medium text-code-muted">PHP</span>
           <span class="text-wire" aria-hidden="true">$</span>
           <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">composer require hotwired-laravel/turbo-laravel</span>
           <button type="button" data-action="clipboard#copy" aria-label="Copy the PHP install command" class="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-code-chrome text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-syntax-keyword"><svg class="group-data-copied:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"></path></svg><svg class="hidden text-wire group-data-copied:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></button>
         </div>
-              <div data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
+              <div data-lang="rust" data-controller="clipboard" class="group flex max-w-full items-center gap-3.5 rounded-full bg-code-bg py-2.5 pr-2.5 pl-5 font-code text-sm leading-5 text-code-ink">
           <span class="shrink-0 text-xs font-medium text-code-muted">Rust</span>
           <span class="text-wire" aria-hidden="true">$</span>
           <span data-clipboard-target="source" class="overflow-x-auto whitespace-nowrap">cargo add turbo-laravel</span>
@@ -713,7 +713,7 @@ comment<span class="hl-operator">.</span><span class="hl-property">broadcast_pre
       <span aria-hidden="true">Code in</span>
       <div role="group" aria-label="Language" class="flex shrink-0 gap-1 rounded-[10px] bg-code-chrome p-1">
       <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="php">PHP</button>
-      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust</button>
+      <button type="button" class="lang-tab cursor-pointer rounded-md px-2 py-1 text-code-muted hover:text-code-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-syntax-keyword" data-language-target="tab" data-action="language#select" data-language-language-param="rust">Rust<span class="ml-1.5 rounded-full bg-ember-soft px-1.5 py-px font-body text-[10px] leading-3 font-semibold tracking-wide text-ember-strong uppercase">beta</span></button>
   </div>
     </div>
   </div>
