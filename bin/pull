@@ -1,29 +1,37 @@
 #!/usr/bin/env bash
-# Copies the docs from the Turbo Laravel package repository into the site:
-#   2.x docs/ -> source/_docs
-#   1.x docs/ -> source/_v1
-# Both folders are git-ignored; this mirrors what .github/workflows/publish.yml does on deploy.
+# Copies the docs from the package repositories into the site:
+#   turbo-laravel 2.x docs/      -> source/_docs
+#   turbo-laravel 1.x docs/      -> source/_v1
+#   turbo-laravel-rust 0.x docs/ -> source/_rust
+# These folders are git-ignored; this mirrors what .github/workflows/publish.yml does on deploy.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-repo="https://github.com/hotwired-laravel/turbo-laravel.git"
+fetch_repo() {
+  local repo="$1" dir="$2"
+  shift 2
 
-if [ ! -d package-src/.git ]; then
-  git clone --quiet --no-checkout "$repo" package-src
-fi
+  if [ ! -d "$dir/.git" ]; then
+    git clone --quiet --no-checkout "$repo" "$dir"
+  fi
 
-git -C package-src fetch --quiet origin 2.x 1.x
+  git -C "$dir" fetch --quiet origin "$@"
+}
 
 copy_docs() {
-  local branch="$1" target="$2"
+  local dir="$1" branch="$2" target="$3"
 
   rm -rf "$target"
   mkdir -p "$target"
-  git -C package-src archive "origin/$branch" docs | tar -x --strip-components=1 -C "$target"
+  git -C "$dir" archive "origin/$branch" docs | tar -x --strip-components=1 -C "$target"
 
-  echo "Copied $branch docs into $target ($(git -C package-src rev-parse --short "origin/$branch"))"
+  echo "Copied $(basename "$dir") $branch docs into $target ($(git -C "$dir" rev-parse --short "origin/$branch"))"
 }
 
-copy_docs 2.x source/_docs
-copy_docs 1.x source/_v1
+fetch_repo https://github.com/hotwired-laravel/turbo-laravel.git package-src 2.x 1.x
+fetch_repo https://github.com/hotwired-laravel/turbo-laravel-rust.git package-src-rust 0.x
+
+copy_docs package-src 2.x source/_docs
+copy_docs package-src 1.x source/_v1
+copy_docs package-src-rust 0.x source/_rust
