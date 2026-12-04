@@ -269,7 +269,7 @@
           </div>
           <div class="flex flex-col gap-1.5">
             <h3 class="font-display text-[21px] leading-7 font-[650]">Stimulus and Native, too</h3>
-            <p class="text-base leading-[26px] text-ink-muted">Stimulus Laravel <span data-lang="php">publishes its own Boost guidelines</span><span data-lang="rust">(coming soon to Rust) publishes its own AI agent skills</span>, including one for Hotwire Native Bridge Components.</p>
+            <p class="text-base leading-[26px] text-ink-muted">Stimulus Laravel <span data-lang="php">publishes its own Boost guidelines</span><span data-lang="rust">(<a class="{{ $inlink }}" href="https://github.com/hotwired-laravel/stimulus-laravel-rust">now in beta for Rust</a>) publishes its own AI agent skills</span>, including one for Hotwire Native Bridge Components.</p>
           </div>
           <div class="flex flex-col gap-1.5">
             <h3 class="font-display text-[21px] leading-7 font-[650]">Small diffs, easy reviews</h3>
@@ -370,29 +370,40 @@
   <section class="mx-auto flex max-w-[1248px] flex-col gap-10 px-6 py-28">
     <div class="flex flex-col gap-4">
       <h2 class="{{ $displayH2 }}">Pairs well with.</h2>
-      <p class="max-w-[36em] text-lg leading-[30px] text-ink-muted">Turbo Laravel is one piece of the Hotwired Laravel stack. <span data-lang="php">Add the rest as you need it.</span><span data-lang="rust">The rest is coming to Laravel Rust, too.</span></p>
+      <p class="max-w-[36em] text-lg leading-[30px] text-ink-muted">Turbo Laravel is one piece of the Hotwired Laravel stack. <span data-lang="php">Add the rest as you need it.</span><span data-lang="rust">Stimulus Laravel is already ported, in beta. The rest is coming to Laravel Rust, too.</span></p>
     </div>
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
       @foreach ([
-        ['Stimulus Laravel', 'The modest JavaScript framework for the HTML you already have.', 'https://github.com/hotwired-laravel/stimulus-laravel', 'stimulus', 'bg-[#fff3d1]'],
-        ['Importmap Laravel', 'JavaScript modules without a bundler or build step.', 'https://github.com/tonysm/importmap-laravel', 'importmap', 'bg-wire-soft'],
-        ['Tailwind CSS Laravel', 'The standalone Tailwind CLI, wired into Laravel.', 'https://github.com/tonysm/tailwindcss-laravel', 'tailwind', 'bg-[#e3f2fb]'],
-        ['Hotreload', 'Hot reloading for Turbo Laravel apps during development.', 'https://github.com/hotwired-laravel/hotreload', 'hotreload', 'bg-ember-soft'],
-      ] as [$title, $description, $href, $illustration, $bg])
-        <a href="{{ $href }}" class="{{ $tile }} relative flex flex-col justify-between gap-5 rounded-2xl border border-line bg-paper-raised px-4 pt-4 pb-5 text-ink">
-          <span class="absolute top-5 right-[18px] flex text-ink-subtle">{!! $arrowUpRight(22) !!}</span>
-          <span data-lang="php" class="inline-flex items-center gap-2 self-start rounded-full bg-ink px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-white">{!! $github !!}Source</span>
-          {{-- None of these packages is ported to Rust yet. --}}
-          <span data-lang="rust" class="inline-flex items-center self-start rounded-full bg-ember-soft px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon to Rust</span>
-          <span aria-hidden="true" class="{{ $bg }} block overflow-hidden rounded-[10px]">
-            @include('_layouts.partials.home.illustrations.' . $illustration)
-          </span>
-          <span class="flex flex-col gap-2.5">
-            <span class="font-display text-[28px] leading-8 font-bold tracking-[-0.025em]">{{ $title }}</span>
-            <span class="text-[15px] leading-6 text-ink-muted">{{ $description }}</span>
-          </span>
-        </a>
+        ['Stimulus Laravel', 'The modest JavaScript framework for the HTML you already have.', ['php' => 'https://github.com/hotwired-laravel/stimulus-laravel', 'rust' => 'https://github.com/hotwired-laravel/stimulus-laravel-rust'], 'stimulus', 'bg-[#fff3d1]'],
+        ['Importmap Laravel', 'JavaScript modules without a bundler or build step.', ['php' => 'https://github.com/tonysm/importmap-laravel'], 'importmap', 'bg-wire-soft'],
+        ['Tailwind CSS Laravel', 'The standalone Tailwind CLI, wired into Laravel.', ['php' => 'https://github.com/tonysm/tailwindcss-laravel'], 'tailwind', 'bg-[#e3f2fb]'],
+        ['Hotreload', 'Hot reloading for Turbo Laravel apps during development.', ['php' => 'https://github.com/hotwired-laravel/hotreload'], 'hotreload', 'bg-ember-soft'],
+      ] as [$title, $description, $hrefs, $illustration, $bg])
+        {{-- One card per language, so each points at its own port. Packages not ported yet link to the PHP repo. --}}
+        @foreach ($languages as $language => $languageLabel)
+          <a data-lang="{{ $language }}" href="{{ $hrefs[$language] ?? $hrefs['php'] }}" class="{{ $tile }} relative flex flex-col justify-between gap-5 rounded-2xl border border-line bg-paper-raised px-4 pt-4 pb-5 text-ink">
+            <span class="absolute top-5 right-[18px] flex text-ink-subtle">{!! $arrowUpRight(22) !!}</span>
+            @isset($hrefs[$language])
+              <span class="flex flex-wrap items-center gap-2 self-start">
+                <span class="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-white">{!! $github !!}Source</span>
+                <span class="rounded-full border border-line px-3 py-1 font-code text-[12px] leading-[18px] font-medium text-ink-muted">{{ $languageLabel }}</span>
+                @if ($language === 'rust')
+                  <span class="rounded-full bg-ember-soft px-2.5 py-1 text-[11px] leading-[18px] font-semibold tracking-wide text-ember-strong uppercase">Beta</span>
+                @endif
+              </span>
+            @else
+              <span class="inline-flex items-center self-start rounded-full bg-ember-soft px-3.5 py-1.5 text-[13px] leading-[18px] font-semibold text-ember-strong">Coming soon to {{ $languageLabel }}</span>
+            @endisset
+            <span aria-hidden="true" class="{{ $bg }} block overflow-hidden rounded-[10px]">
+              @include('_layouts.partials.home.illustrations.' . $illustration)
+            </span>
+            <span class="flex flex-col gap-2.5">
+              <span class="font-display text-[28px] leading-8 font-bold tracking-[-0.025em]">{{ $title }}</span>
+              <span class="text-[15px] leading-6 text-ink-muted">{{ $description }}</span>
+            </span>
+          </a>
+        @endforeach
       @endforeach
     </div>
   </section>
